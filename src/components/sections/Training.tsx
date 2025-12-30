@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
 import { 
   Building2, 
   GraduationCap, 
@@ -21,22 +22,28 @@ import { Button } from "@/components/ui/button";
 
 const trainingPillars = [
   {
+    id: "corporate",
     icon: Building2,
     title: "Corporate AI Training",
+    shortTitle: "Corporate Training",
     description: "Customized, role-based AI and cloud training programs aligned with enterprise systems, security requirements, and business outcomes.",
     focusAreas: ["Engineering teams", "Platform teams", "Product & data teams"],
     cta: "Explore Corporate Programs",
   },
   {
+    id: "institutional",
     icon: GraduationCap,
     title: "Institutional Programs",
+    shortTitle: "Institutional Programs",
     description: "Industry-aligned AI and cloud programs designed for universities, institutions, and large-scale academic ecosystems.",
     focusAreas: ["Curriculum enablement", "Faculty upskilling", "Industry-ready programs"],
     cta: "View Institutional Offerings",
   },
   {
+    id: "executive",
     icon: Users,
     title: "Leadership & Executive AI",
+    shortTitle: "Leadership & Executive AI",
     description: "Executive-level programs enabling leaders to understand, govern, and scale AI responsibly across the enterprise.",
     focusAreas: ["CXOs", "Directors", "Senior leadership"],
     cta: "Executive AI Programs",
@@ -90,31 +97,26 @@ const courseCategories = [
 
 const enrollmentFlow = [
   {
-    icon: FileText,
     step: "01",
     title: "Select Course",
     description: "Choose the program aligned with your role or business need.",
   },
   {
-    icon: FileText,
     step: "02",
     title: "Know More",
     description: "View course overview, outcomes, delivery model, and audience fit.",
   },
   {
-    icon: UserPlus,
     step: "03",
     title: "Register",
     description: "Provide minimal required information to enroll.",
   },
   {
-    icon: CreditCard,
     step: "04",
     title: "Payment",
     description: "Secure payment gateway with enterprise-ready options.",
   },
   {
-    icon: Mail,
     step: "05",
     title: "Confirmation",
     description: "Automated confirmation via email and WhatsApp with next steps.",
@@ -140,13 +142,69 @@ const testimonials = [
 ];
 
 export const Training = () => {
+  const [activeSection, setActiveSection] = useState("corporate");
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const sections = trainingPillars.map(p => document.getElementById(p.id));
+      const scrollPosition = window.scrollY + 200;
+
+      sections.forEach((section, index) => {
+        if (section) {
+          const sectionTop = section.offsetTop;
+          const sectionBottom = sectionTop + section.offsetHeight;
+          if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
+            setActiveSection(trainingPillars[index].id);
+          }
+        }
+      });
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const scrollToSection = (id: string) => {
+    const element = document.getElementById(id);
+    if (element) {
+      const offset = 120;
+      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: elementPosition - offset,
+        behavior: "smooth",
+      });
+    }
+  };
+
   return (
-    <section id="training" className="py-24 md:py-32 bg-background relative overflow-hidden">
+    <section id="training" className="bg-background relative overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-dots opacity-20" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[150px]" />
 
-      <div className="section-container relative z-10">
+      {/* Sticky Sub-Navigation */}
+      <div className="sticky top-20 z-40 bg-background/80 backdrop-blur-xl border-b border-border/50">
+        <div className="section-container">
+          <nav className="flex items-center gap-2 py-4 overflow-x-auto scrollbar-hide">
+            {trainingPillars.map((pillar) => (
+              <button
+                key={pillar.id}
+                onClick={() => scrollToSection(pillar.id)}
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-300 ${
+                  activeSection === pillar.id
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/25"
+                    : "bg-secondary/50 text-muted-foreground hover:bg-secondary hover:text-foreground"
+                }`}
+              >
+                <pillar.icon size={16} />
+                {pillar.shortTitle}
+              </button>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      <div className="section-container relative z-10 py-16 md:py-24">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -164,51 +222,60 @@ export const Training = () => {
           </p>
         </motion.div>
 
-        {/* Training Pillars */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 mb-24">
+        {/* Training Pillars - Individual Sections */}
+        <div className="space-y-16 mb-24">
           {trainingPillars.map((pillar, index) => (
             <motion.article
-              key={pillar.title}
+              key={pillar.id}
+              id={pillar.id}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group"
+              transition={{ duration: 0.5 }}
+              className="scroll-mt-40"
             >
-              <div className="h-full glass-card rounded-2xl p-8 flex flex-col hover:border-primary/40 transition-all duration-300">
-                <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 group-hover:bg-primary/15 transition-colors duration-300">
-                  <pillar.icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
-                </div>
-
-                <h3 className="font-heading text-xl font-semibold text-foreground mb-4">
-                  {pillar.title}
-                </h3>
-
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                  {pillar.description}
-                </p>
-
-                <div className="mb-6">
-                  <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3 font-medium">
-                    Focus Areas
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {pillar.focusAreas.map((area) => (
-                      <span
-                        key={area}
-                        className="text-xs px-3 py-1.5 rounded-full bg-secondary/80 text-muted-foreground border border-border/50"
-                      >
-                        {area}
-                      </span>
-                    ))}
+              <div className="glass-card rounded-2xl p-8 md:p-10 hover:border-primary/40 transition-all duration-300">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  {/* Left: Icon & Title */}
+                  <div className="lg:col-span-1">
+                    <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
+                      <pillar.icon className="w-8 h-8 text-primary" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed mb-6">
+                      {pillar.description}
+                    </p>
+                    <Button variant="hero" size="lg" className="group">
+                      {pillar.cta}
+                      <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                    </Button>
                   </div>
-                </div>
 
-                <div className="mt-auto">
-                  <Button variant="outline" size="sm" className="group/btn w-full">
-                    {pillar.cta}
-                    <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-                  </Button>
+                  {/* Right: Focus Areas */}
+                  <div className="lg:col-span-2">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wider mb-4 font-medium">
+                      Focus Areas
+                    </p>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                      {pillar.focusAreas.map((area, areaIndex) => (
+                        <div
+                          key={area}
+                          className="p-6 rounded-xl bg-secondary/30 border border-border/50 hover:border-primary/30 transition-all duration-300"
+                        >
+                          <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                            <span className="font-heading font-bold text-primary text-sm">
+                              {String(areaIndex + 1).padStart(2, "0")}
+                            </span>
+                          </div>
+                          <p className="font-heading font-semibold text-foreground">
+                            {area}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
             </motion.article>
