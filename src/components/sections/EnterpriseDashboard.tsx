@@ -195,19 +195,20 @@ export const EnterpriseDashboard = () => {
               {/* Chart Area */}
               <div className="h-48 flex items-end justify-between gap-2 mb-4">
                 {activityData.map((item, index) => (
-                  <div key={index} className="flex-1 flex flex-col items-center gap-2">
+                  <div key={index} className="flex-1 h-full flex flex-col justify-end">
                     <motion.div
-                      className="w-full bg-gradient-to-t from-primary/20 to-primary rounded-t relative overflow-hidden"
-                      initial={{ height: 0 }}
+                      className="w-full bg-gradient-to-t from-primary/30 to-primary rounded-t-sm relative overflow-hidden"
+                      style={{ minHeight: '4px' }}
+                      initial={{ height: '4px' }}
                       whileInView={{ height: `${item.value}%` }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
+                      transition={{ duration: 0.8, delay: 0.2 + index * 0.08, ease: "easeOut" }}
                     >
                       {/* Shimmer effect */}
                       <motion.div
-                        className="absolute inset-0 bg-gradient-to-t from-transparent via-white/20 to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-transparent via-white/30 to-transparent"
                         animate={{ y: ["-100%", "100%"] }}
-                        transition={{ duration: 2, repeat: Infinity, delay: index * 0.2 }}
+                        transition={{ duration: 2, repeat: Infinity, delay: index * 0.15 }}
                       />
                     </motion.div>
                   </div>
