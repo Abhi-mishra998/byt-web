@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { ContactModal } from "@/components/ContactModal";
 
 const navLinks = [
   { label: "Solutions", href: "/#solutions", isExternal: false },
@@ -16,6 +17,7 @@ const navLinks = [
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isContactOpen, setIsContactOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -73,83 +75,102 @@ export const Header = () => {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-background/80 backdrop-blur-xl border-b border-border/50"
-          : "bg-transparent"
-      }`}
-    >
-      <nav className="section-container">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg bg-neon-cyan flex items-center justify-center transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/30">
-              <span className="text-primary-foreground font-heading font-bold text-xl">b</span>
-            </div>
-            <span className="font-heading font-semibold text-xl text-foreground">
-              ByteHubble
-            </span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map(renderNavLink)}
-          </div>
-
-          {/* CTA */}
-          <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="sm" asChild>
-              <a href="mailto:support@bytehubble.ai">Contact</a>
-            </Button>
-            <Button variant="glow" size="sm" asChild>
-              <a href="mailto:support@bytehubble.ai">Get Started</a>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button
-            className="md:hidden p-2 text-foreground"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border"
-          >
-            <div className="section-container py-6 flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.label}
-                  to={link.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors py-2 font-medium"
-                  onClick={() => handleNavClick(link.href)}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                <Button variant="outline" className="w-full" asChild>
-                  <a href="mailto:support@bytehubble.ai">Contact</a>
-                </Button>
-                <Button variant="glow" className="w-full" asChild>
-                  <a href="mailto:support@bytehubble.ai">Get Started</a>
-                </Button>
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? "bg-background/80 backdrop-blur-xl border-b border-border/50"
+            : "bg-transparent"
+        }`}
+      >
+        <nav className="section-container">
+          <div className="flex items-center justify-between h-20">
+            {/* Logo */}
+            <Link to="/" className="flex items-center gap-3 group">
+              <div className="w-10 h-10 rounded-lg bg-neon-cyan flex items-center justify-center transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/30">
+                <span className="text-primary-foreground font-heading font-bold text-xl">b</span>
               </div>
+              <span className="font-heading font-semibold text-xl text-foreground">
+                ByteHubble
+              </span>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map(renderNavLink)}
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
+
+            {/* CTA */}
+            <div className="hidden md:flex items-center gap-4">
+              <Button variant="ghost" size="sm" onClick={() => setIsContactOpen(true)}>
+                Contact
+              </Button>
+              <Button variant="glow" size="sm" onClick={() => setIsContactOpen(true)}>
+                Get Started
+              </Button>
+            </div>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              className="md:hidden p-2 text-foreground"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label="Toggle menu"
+            >
+              {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+        </nav>
+
+        {/* Mobile Menu */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border"
+            >
+              <div className="section-container py-6 flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.label}
+                    to={link.href}
+                    className="text-muted-foreground hover:text-foreground transition-colors py-2 font-medium"
+                    onClick={() => handleNavClick(link.href)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+                <div className="flex flex-col gap-3 pt-4 border-t border-border">
+                  <Button 
+                    variant="outline" 
+                    className="w-full" 
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsContactOpen(true);
+                    }}
+                  >
+                    Contact
+                  </Button>
+                  <Button 
+                    variant="glow" 
+                    className="w-full" 
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      setIsContactOpen(true);
+                    }}
+                  >
+                    Get Started
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+
+      {/* Contact Modal */}
+      <ContactModal open={isContactOpen} onOpenChange={setIsContactOpen} />
+    </>
   );
 };
