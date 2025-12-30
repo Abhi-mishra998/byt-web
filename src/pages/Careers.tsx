@@ -243,12 +243,14 @@ const Careers = () => {
                     Join a team of practitioners building enterprise-grade AI, data, and cloud systems.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button variant="glow" size="lg">
-                      Apply Now
-                      <ArrowRight size={16} />
+                    <Button variant="glow" size="lg" asChild>
+                      <a href="mailto:careers@bytehubble.ai">
+                        Apply Now
+                        <ArrowRight size={16} />
+                      </a>
                     </Button>
-                    <Button variant="outline" size="lg">
-                      Contact Us
+                    <Button variant="outline" size="lg" asChild>
+                      <a href="mailto:support@bytehubble.ai">Contact Us</a>
                     </Button>
                   </div>
                 </div>
