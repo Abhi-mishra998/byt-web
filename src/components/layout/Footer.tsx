@@ -1,30 +1,55 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Mail, Linkedin, Twitter, Github } from "lucide-react";
 import bytehubbleLogo from "@/assets/bytehubble-logo.png";
 
 const footerLinks = {
   company: [
-    { label: "About", href: "/about", isExternal: false },
-    { label: "Careers", href: "/careers", isExternal: false },
-    { label: "Contact", href: "mailto:support@bytehubble.ai", isExternal: true },
+    { label: "About", href: "/about", isExternal: false, isHash: false },
+    { label: "Careers", href: "/careers", isExternal: false, isHash: false },
+    { label: "Contact", href: "mailto:support@bytehubble.ai", isExternal: true, isHash: false },
   ],
   solutions: [
-    { label: "AI Strategy", href: "/#solutions", isExternal: false },
-    { label: "Data Platforms", href: "/#solutions", isExternal: false },
-    { label: "Cloud Optimization", href: "/#solutions", isExternal: false },
-    { label: "Training Programs", href: "/training", isExternal: false },
+    { label: "AI Strategy", href: "/#solutions", isExternal: false, isHash: true },
+    { label: "Data Platforms", href: "/#solutions", isExternal: false, isHash: true },
+    { label: "Cloud Optimization", href: "/#solutions", isExternal: false, isHash: true },
+    { label: "Training Programs", href: "/training", isExternal: false, isHash: false },
   ],
   industries: [
-    { label: "Financial Services", href: "/#industries", isExternal: false },
-    { label: "Healthcare", href: "/#industries", isExternal: false },
-    { label: "Manufacturing", href: "/#industries", isExternal: false },
-    { label: "Retail", href: "/#industries", isExternal: false },
+    { label: "Financial Services", href: "/#industries", isExternal: false, isHash: true },
+    { label: "Healthcare", href: "/#industries", isExternal: false, isHash: true },
+    { label: "Manufacturing", href: "/#industries", isExternal: false, isHash: true },
+    { label: "Retail", href: "/#industries", isExternal: false, isHash: true },
   ],
 };
 
 const domains = ["bytehubble.ai", "bytehubble.com", "bytehubble.in"];
 
-const FooterLink = ({ link }: { link: { label: string; href: string; isExternal: boolean } }) => {
+const FooterLink = ({ link }: { link: { label: string; href: string; isExternal: boolean; isHash: boolean } }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const handleHashClick = (e: React.MouseEvent, href: string) => {
+    e.preventDefault();
+    const [path, hash] = href.split("#");
+    
+    if (location.pathname === "/") {
+      // Already on home page, just scroll to section
+      const element = document.getElementById(hash);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      // Navigate to home page first, then scroll
+      navigate("/");
+      setTimeout(() => {
+        const element = document.getElementById(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 100);
+    }
+  };
+
   if (link.isExternal) {
     return (
       <a
@@ -33,6 +58,17 @@ const FooterLink = ({ link }: { link: { label: string; href: string; isExternal:
       >
         {link.label}
       </a>
+    );
+  }
+
+  if (link.isHash) {
+    return (
+      <button
+        onClick={(e) => handleHashClick(e, link.href)}
+        className="text-muted-foreground hover:text-foreground transition-colors text-left"
+      >
+        {link.label}
+      </button>
     );
   }
   
