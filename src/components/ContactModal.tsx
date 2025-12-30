@@ -1,11 +1,18 @@
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Mail, Phone, MapPin, Send, Sparkles, Zap } from "lucide-react";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Mail, Phone, MapPin, Send, Sparkles, Zap, Bot, Database, Cloud, Shield, Users, Briefcase } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface ContactModalProps {
@@ -13,13 +20,25 @@ interface ContactModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const serviceOptions = [
+  { value: "ai-strategy", label: "AI Strategy & Architecture", icon: Briefcase },
+  { value: "ai-engineer", label: "AI Engineer Consultation", icon: Bot },
+  { value: "data-platform", label: "Data Platform Engineering", icon: Database },
+  { value: "cloud-infrastructure", label: "Cloud Infrastructure & SRE", icon: Cloud },
+  { value: "security-compliance", label: "Security & Compliance", icon: Shield },
+  { value: "training", label: "Training Programs", icon: Users },
+  { value: "other", label: "Other / General Inquiry", icon: Sparkles },
+];
+
 export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     company: "",
+    service: "",
     message: "",
   });
 
@@ -31,11 +50,11 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
     await new Promise((resolve) => setTimeout(resolve, 1500));
     
     toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
+      title: "Consultation Request Sent!",
+      description: "Our team will contact you within 24 hours to schedule your consultation.",
     });
     
-    setFormData({ name: "", email: "", company: "", message: "" });
+    setFormData({ name: "", email: "", phone: "", company: "", service: "", message: "" });
     setIsSubmitting(false);
     onOpenChange(false);
   };
@@ -44,13 +63,25 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const handleServiceChange = (value: string) => {
+    setFormData((prev) => ({ ...prev, service: value }));
+  };
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[600px] p-0 overflow-hidden bg-background/95 backdrop-blur-2xl border-primary/20">
+      <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto p-0 bg-background/95 backdrop-blur-2xl border-primary/20">
         {/* Animated Background Effects */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl animate-pulse-slow" />
-          <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-neon-purple/20 rounded-full blur-3xl animate-pulse-slow" style={{ animationDelay: "1s" }} />
+          <motion.div 
+            animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.3, 0.2] }}
+            transition={{ duration: 5, repeat: Infinity }}
+            className="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl" 
+          />
+          <motion.div 
+            animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.3, 0.2] }}
+            transition={{ duration: 6, repeat: Infinity }}
+            className="absolute -bottom-24 -left-24 w-48 h-48 bg-neon-purple/20 rounded-full blur-3xl" 
+          />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.05)_0%,transparent_70%)]" />
         </div>
 
@@ -68,10 +99,10 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               <Sparkles className="w-8 h-8 text-primary-foreground" />
             </motion.div>
             <DialogTitle className="text-2xl sm:text-3xl font-heading font-bold">
-              <span className="text-gradient">Let's Connect</span>
+              <span className="text-gradient">Schedule a Consultation</span>
             </DialogTitle>
             <p className="text-muted-foreground mt-2">
-              Ready to transform your business with AI? We're here to help.
+              Connect with our experts and transform your business with AI
             </p>
           </DialogHeader>
 
@@ -131,15 +162,37 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                 </div>
               </motion.div>
 
-              {/* Decorative Element */}
+              {/* Service Preview */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.4 }}
-                className="hidden md:flex items-center justify-center pt-4"
+                className="hidden md:block glass-card p-4 rounded-xl"
+              >
+                <p className="text-xs text-muted-foreground mb-3">Our Services</p>
+                <div className="flex flex-wrap gap-2">
+                  {serviceOptions.slice(0, 4).map((service) => (
+                    <span key={service.value} className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                      {service.label.split(" ")[0]}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+
+              {/* Decorative Element */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5 }}
+                className="hidden md:flex items-center justify-center pt-2"
               >
                 <div className="relative">
-                  <Zap className="w-12 h-12 text-primary/20 animate-pulse" />
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  >
+                    <Zap className="w-12 h-12 text-primary/30" />
+                  </motion.div>
                   <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl" />
                 </div>
               </motion.div>
@@ -155,7 +208,7 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
             >
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-sm font-medium">Name</Label>
+                  <Label htmlFor="name" className="text-sm font-medium">Full Name *</Label>
                   <Input
                     id="name"
                     name="name"
@@ -167,7 +220,7 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-medium">Email</Label>
+                  <Label htmlFor="email" className="text-sm font-medium">Work Email *</Label>
                   <Input
                     id="email"
                     name="email"
@@ -181,26 +234,65 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                 </div>
               </div>
 
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="phone" className="text-sm font-medium">Phone Number</Label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    placeholder="+1 (555) 000-0000"
+                    className="bg-background/50 border-border/50 focus:border-primary/50 transition-colors"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="company" className="text-sm font-medium">Company *</Label>
+                  <Input
+                    id="company"
+                    name="company"
+                    value={formData.company}
+                    onChange={handleChange}
+                    placeholder="Your Company"
+                    required
+                    className="bg-background/50 border-border/50 focus:border-primary/50 transition-colors"
+                  />
+                </div>
+              </div>
+
+              {/* Service Selection */}
               <div className="space-y-2">
-                <Label htmlFor="company" className="text-sm font-medium">Company</Label>
-                <Input
-                  id="company"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  placeholder="Your Company"
-                  className="bg-background/50 border-border/50 focus:border-primary/50 transition-colors"
-                />
+                <Label htmlFor="service" className="text-sm font-medium">What would you like to discuss? *</Label>
+                <Select value={formData.service} onValueChange={handleServiceChange} required>
+                  <SelectTrigger className="bg-background/50 border-border/50 focus:border-primary/50 transition-colors">
+                    <SelectValue placeholder="Select a service or topic" />
+                  </SelectTrigger>
+                  <SelectContent className="bg-background/95 backdrop-blur-xl border-border">
+                    {serviceOptions.map((option) => (
+                      <SelectItem 
+                        key={option.value} 
+                        value={option.value}
+                        className="cursor-pointer focus:bg-primary/10"
+                      >
+                        <div className="flex items-center gap-2">
+                          <option.icon className="w-4 h-4 text-primary" />
+                          <span>{option.label}</span>
+                        </div>
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="message" className="text-sm font-medium">Message</Label>
+                <Label htmlFor="message" className="text-sm font-medium">Tell us about your project *</Label>
                 <Textarea
                   id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell us about your project..."
+                  placeholder="Describe your goals, challenges, and what you're looking to achieve..."
                   rows={4}
                   required
                   className="bg-background/50 border-border/50 focus:border-primary/50 transition-colors resize-none"
@@ -222,10 +314,14 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                 ) : (
                   <>
                     <Send className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
-                    Send Message
+                    Request Consultation
                   </>
                 )}
               </Button>
+
+              <p className="text-xs text-muted-foreground text-center">
+                By submitting, you agree to be contacted by our team. We respect your privacy.
+              </p>
             </motion.form>
           </div>
         </div>
