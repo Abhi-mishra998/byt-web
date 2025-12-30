@@ -10,6 +10,14 @@ import {
   Sparkles
 } from "lucide-react";
 
+// Import solution images
+import aiStrategyImg from "@/assets/solutions/ai-strategy.png";
+import aiAgentsImg from "@/assets/solutions/ai-agents.png";
+import dataPlatformImg from "@/assets/solutions/data-platform.png";
+import cloudInfraImg from "@/assets/solutions/cloud-infrastructure.png";
+import costOptImg from "@/assets/solutions/cost-optimization.png";
+import securityImg from "@/assets/solutions/security-compliance.png";
+
 const solutions = [
   {
     icon: Compass,
@@ -18,6 +26,7 @@ const solutions = [
     focus: ["AI adoption strategy", "Architecture design", "Governance & scale readiness"],
     outcome: "Move from experimentation to production-grade AI with confidence.",
     gradient: "from-primary to-neon-cyan",
+    image: aiStrategyImg,
   },
   {
     icon: Bot,
@@ -26,6 +35,7 @@ const solutions = [
     focus: ["AI agents", "LLM systems", "Enterprise product engineering"],
     outcome: "Deploy secure, reliable AI systems that deliver real business value.",
     gradient: "from-neon-cyan to-neon-purple",
+    image: aiAgentsImg,
   },
   {
     icon: Database,
@@ -34,6 +44,7 @@ const solutions = [
     focus: ["Data pipelines", "Analytics platforms", "High-performance data systems"],
     outcome: "Turn complex data into trusted, actionable intelligence.",
     gradient: "from-neon-purple to-primary",
+    image: dataPlatformImg,
   },
   {
     icon: Server,
@@ -42,6 +53,7 @@ const solutions = [
     focus: ["Multi-cloud architectures", "SRE practices", "High availability & disaster recovery"],
     outcome: "Achieve enterprise-grade uptime, performance, and operational excellence.",
     gradient: "from-primary to-neon-cyan",
+    image: cloudInfraImg,
   },
   {
     icon: TrendingDown,
@@ -50,6 +62,7 @@ const solutions = [
     focus: ["Cost governance", "Performance tuning", "FinOps best practices"],
     outcome: "Reduce cloud costs while improving system efficiency and reliability.",
     gradient: "from-neon-cyan to-neon-purple",
+    image: costOptImg,
   },
   {
     icon: ShieldCheck,
@@ -58,6 +71,7 @@ const solutions = [
     focus: ["Security architecture", "Compliance frameworks", "Risk management"],
     outcome: "Operate with confidence in regulated, high-risk environments.",
     gradient: "from-neon-purple to-primary",
+    image: securityImg,
   },
 ];
 
@@ -160,7 +174,7 @@ export const Solutions = () => {
           viewport={{ once: true }}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
-          {solutions.map((solution, index) => (
+          {solutions.map((solution) => (
             <motion.article
               key={solution.title}
               variants={cardVariants}
@@ -169,77 +183,79 @@ export const Solutions = () => {
               <motion.div 
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300 }}
-                className="h-full glass-card rounded-2xl p-8 flex flex-col transition-all duration-300 relative overflow-hidden"
+                className="h-full glass-card rounded-2xl overflow-hidden flex flex-col transition-all duration-300 relative"
               >
-                {/* Animated Border Glow */}
-                <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <div className={`absolute inset-0 bg-gradient-to-r ${solution.gradient} opacity-20`} />
-                  <motion.div
-                    className={`absolute inset-0 bg-gradient-to-r ${solution.gradient}`}
-                    style={{ padding: "1px" }}
-                  >
-                    <div className="absolute inset-[1px] bg-card rounded-2xl" />
-                  </motion.div>
-                </div>
-
-                {/* Hover Glow */}
-                <motion.div
-                  className={`absolute -inset-1 bg-gradient-to-r ${solution.gradient} opacity-0 group-hover:opacity-20 blur-xl transition-opacity duration-500`}
-                />
-
-                <div className="relative z-10">
-                  {/* Icon */}
+                {/* Image */}
+                <div className="relative h-44 overflow-hidden">
+                  <motion.img
+                    src={solution.image}
+                    alt={solution.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
+                  
+                  {/* Icon Badge */}
                   <motion.div 
-                    className={`w-14 h-14 rounded-xl bg-gradient-to-br ${solution.gradient} p-[1px] mb-6`}
+                    className={`absolute bottom-4 left-6 w-12 h-12 rounded-xl bg-gradient-to-br ${solution.gradient} p-[1px]`}
                     whileHover={{ rotate: 5, scale: 1.1 }}
                     transition={{ type: "spring" }}
                   >
-                    <div className="w-full h-full rounded-xl bg-card flex items-center justify-center">
-                      <solution.icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
+                    <div className="w-full h-full rounded-xl bg-card/90 backdrop-blur-sm flex items-center justify-center">
+                      <solution.icon className="w-6 h-6 text-primary" strokeWidth={1.5} />
                     </div>
                   </motion.div>
+                </div>
 
-                  {/* Title */}
-                  <h3 className="font-heading text-xl font-semibold text-foreground mb-4 group-hover:text-primary transition-colors duration-300">
-                    {solution.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-muted-foreground text-sm leading-relaxed mb-5">
-                    {solution.description}
-                  </p>
-
-                  {/* Focus Areas */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {solution.focus.map((item, i) => (
-                      <motion.span
-                        key={item}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.1 * i }}
-                        className="text-xs px-3 py-1.5 rounded-full bg-secondary/80 text-muted-foreground border border-border/50 group-hover:border-primary/30 transition-colors duration-300"
-                      >
-                        {item}
-                      </motion.span>
-                    ))}
+                {/* Content */}
+                <div className="p-6 flex flex-col flex-grow relative z-10">
+                  {/* Animated Border Glow */}
+                  <div className="absolute inset-0 rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <div className={`absolute inset-0 bg-gradient-to-r ${solution.gradient} opacity-10`} />
                   </div>
 
-                  {/* Outcome */}
-                  <div className="mt-auto pt-5 border-t border-border/50 group-hover:border-primary/30 transition-colors duration-300">
-                    <p className="text-sm text-foreground/80 italic leading-relaxed">
-                      "{solution.outcome}"
+                  <div className="relative z-10">
+                    {/* Title */}
+                    <h3 className="font-heading text-xl font-semibold text-foreground mb-3 group-hover:text-primary transition-colors duration-300">
+                      {solution.title}
+                    </h3>
+
+                    {/* Description */}
+                    <p className="text-muted-foreground text-sm leading-relaxed mb-4">
+                      {solution.description}
                     </p>
-                  </div>
 
-                  {/* Learn More CTA */}
-                  <motion.button 
-                    className="mt-5 inline-flex items-center gap-2 text-sm text-primary font-medium opacity-0 group-hover:opacity-100 transition-all duration-300"
-                    whileHover={{ x: 5 }}
-                  >
-                    Learn More
-                    <ArrowRight size={14} />
-                  </motion.button>
+                    {/* Focus Areas */}
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {solution.focus.map((item, i) => (
+                        <motion.span
+                          key={item}
+                          initial={{ opacity: 0, scale: 0.8 }}
+                          whileInView={{ opacity: 1, scale: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: 0.1 * i }}
+                          className="text-xs px-3 py-1.5 rounded-full bg-secondary/80 text-muted-foreground border border-border/50 group-hover:border-primary/30 transition-colors duration-300"
+                        >
+                          {item}
+                        </motion.span>
+                      ))}
+                    </div>
+
+                    {/* Outcome */}
+                    <div className="mt-auto pt-4 border-t border-border/50 group-hover:border-primary/30 transition-colors duration-300">
+                      <p className="text-sm text-foreground/80 italic leading-relaxed">
+                        "{solution.outcome}"
+                      </p>
+                    </div>
+
+                    {/* Learn More CTA */}
+                    <motion.button 
+                      className="mt-4 inline-flex items-center gap-2 text-sm text-primary font-medium opacity-0 group-hover:opacity-100 transition-all duration-300"
+                      whileHover={{ x: 5 }}
+                    >
+                      Learn More
+                      <ArrowRight size={14} />
+                    </motion.button>
+                  </div>
                 </div>
               </motion.div>
             </motion.article>
