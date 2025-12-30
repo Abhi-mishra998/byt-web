@@ -259,25 +259,24 @@ export const EnterpriseMetrics = () => {
             </div>
 
             {/* Chart */}
-            <div className="h-48 flex items-end justify-between gap-1.5">
+            <div className="h-48 flex items-end justify-between gap-2">
               {monthlyData.map((item, index) => (
-                <div key={index} className="flex-1 flex flex-col items-center gap-1">
-                  <div className="w-full flex flex-col gap-0.5" style={{ height: '100%' }}>
+                <div key={index} className="flex-1 h-full flex flex-col justify-end">
+                  <motion.div
+                    className="w-full bg-gradient-to-t from-primary/30 via-primary/60 to-primary rounded-t-sm relative overflow-hidden"
+                    style={{ minHeight: '4px' }}
+                    initial={{ height: '4px' }}
+                    whileInView={{ height: `${item.value}%` }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, delay: 0.1 + index * 0.05, ease: "easeOut" }}
+                  >
+                    {/* Shimmer */}
                     <motion.div
-                      className="w-full bg-gradient-to-t from-primary/40 to-primary rounded-t relative overflow-hidden"
-                      initial={{ height: 0 }}
-                      whileInView={{ height: `${item.ai}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: 0.1 + index * 0.05 }}
+                      className="absolute inset-0 bg-gradient-to-t from-transparent via-white/20 to-transparent"
+                      animate={{ y: ["-100%", "100%"] }}
+                      transition={{ duration: 2.5, repeat: Infinity, delay: index * 0.1 }}
                     />
-                    <motion.div
-                      className="w-full bg-gradient-to-t from-neon-cyan/40 to-neon-cyan rounded-t"
-                      initial={{ height: 0 }}
-                      whileInView={{ height: `${item.cloud - item.ai}%` }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.6, delay: 0.2 + index * 0.05 }}
-                    />
-                  </div>
+                  </motion.div>
                 </div>
               ))}
             </div>
