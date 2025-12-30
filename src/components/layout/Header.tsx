@@ -5,12 +5,12 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "About", href: "/about", isExternal: false },
   { label: "Solutions", href: "/#solutions", isExternal: false },
   { label: "Industries", href: "/#industries", isExternal: false },
   { label: "Products", href: "/#products", isExternal: false },
   { label: "Training", href: "/training", isExternal: false },
   { label: "Careers", href: "/careers", isExternal: false },
+  { label: "About", href: "/about", isExternal: false },
 ];
 
 export const Header = () => {
