@@ -1,28 +1,17 @@
 import { motion } from "framer-motion";
-import { Award, TrendingDown, Users } from "lucide-react";
-
-const achievements = [
-  {
-    icon: TrendingDown,
-    value: "$40M+",
-    label: "Cloud costs saved",
-  },
-  {
-    icon: Users,
-    value: "50+",
-    label: "Enterprise clients",
-  },
-  {
-    icon: Award,
-    value: "15+",
-    label: "Years experience",
-  },
-];
+import { Quote } from "lucide-react";
 
 export const Founder = () => {
   return (
-    <section className="py-24 bg-card">
-      <div className="section-container">
+    <section className="py-24 bg-card relative overflow-hidden">
+      {/* Background Effects */}
+      <motion.div 
+        animate={{ scale: [1, 1.1, 1], opacity: [0.05, 0.1, 0.05] }}
+        transition={{ duration: 8, repeat: Infinity }}
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[200px]" 
+      />
+
+      <div className="section-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left: Info */}
           <motion.div
@@ -43,29 +32,16 @@ export const Founder = () => {
               </h3>
               <p className="text-primary font-medium">Founder & CEO</p>
             </div>
-            <p className="text-muted-foreground text-lg leading-relaxed mb-8">
+            <p className="text-muted-foreground text-lg leading-relaxed mb-6">
               A visionary technologist with over 15 years of experience architecting 
               enterprise-scale AI and cloud solutions. Led digital transformation 
               initiatives for Fortune 500 companies, delivering measurable ROI 
               and operational excellence.
             </p>
-
-            {/* Achievement Stats */}
-            <div className="grid grid-cols-3 gap-6">
-              {achievements.map((item) => (
-                <div key={item.label} className="text-center">
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-3">
-                    <item.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <p className="font-heading text-2xl font-bold text-foreground">
-                    {item.value}
-                  </p>
-                  <p className="text-muted-foreground text-xs">
-                    {item.label}
-                  </p>
-                </div>
-              ))}
-            </div>
+            <p className="text-muted-foreground leading-relaxed">
+              Under his leadership, ByteHubble has helped enterprises save over $40M+ in cloud costs 
+              while building production-grade AI systems that drive real business value.
+            </p>
           </motion.div>
 
           {/* Right: Visual */}
@@ -77,13 +53,26 @@ export const Founder = () => {
             className="relative"
           >
             <div className="relative aspect-square max-w-md mx-auto">
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/20 to-accent/20 blur-3xl" />
-              <div className="relative glass-card rounded-3xl p-8 h-full flex items-center justify-center border-primary/30">
-                <div className="text-center">
-                  <div className="w-32 h-32 rounded-full bg-secondary flex items-center justify-center mx-auto mb-6 border-2 border-primary/30">
-                    <span className="font-heading text-4xl font-bold text-primary">SA</span>
+              <motion.div 
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
+                className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/20 via-transparent to-neon-purple/20 blur-3xl" 
+              />
+              <div className="relative glass-card rounded-3xl p-8 h-full flex flex-col items-center justify-center border-primary/30">
+                {/* Avatar */}
+                <motion.div 
+                  whileHover={{ scale: 1.05 }}
+                  className="w-32 h-32 rounded-full bg-gradient-to-br from-primary to-neon-purple p-[2px] mb-6"
+                >
+                  <div className="w-full h-full rounded-full bg-card flex items-center justify-center">
+                    <span className="font-heading text-4xl font-bold text-gradient">SA</span>
                   </div>
-                  <p className="font-heading text-lg text-foreground font-semibold">
+                </motion.div>
+
+                {/* Quote */}
+                <div className="text-center">
+                  <Quote className="w-8 h-8 text-primary/30 mx-auto mb-4" />
+                  <p className="font-heading text-lg text-foreground font-medium italic leading-relaxed">
                     "Technology should amplify human potential, not replace it."
                   </p>
                 </div>
