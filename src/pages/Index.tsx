@@ -8,7 +8,6 @@ import { Impact } from "@/components/sections/Impact";
 import { Industries } from "@/components/sections/Industries";
 import { Founder } from "@/components/sections/Founder";
 import { Products } from "@/components/sections/Products";
-import { Training } from "@/components/sections/Training";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 
 const Index = () => {
@@ -67,7 +66,6 @@ const Index = () => {
           <Industries />
           <Founder />
           <Products />
-          <Training />
           <FinalCTA />
         </main>
         <Footer />

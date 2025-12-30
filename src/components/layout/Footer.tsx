@@ -8,10 +8,10 @@ const footerLinks = {
     { label: "Blog", href: "#" },
   ],
   solutions: [
-    { label: "AI Strategy", href: "#" },
-    { label: "Data Platforms", href: "#" },
-    { label: "Cloud Optimization", href: "#" },
-    { label: "Training Programs", href: "#" },
+    { label: "AI Strategy", href: "/#solutions" },
+    { label: "Data Platforms", href: "/#solutions" },
+    { label: "Cloud Optimization", href: "/#solutions" },
+    { label: "Training Programs", href: "/training" },
   ],
   resources: [
     { label: "Documentation", href: "#" },
