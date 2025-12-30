@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ContactModal } from "@/components/ContactModal";
 import { 
   Target, 
   Shield, 
@@ -70,6 +72,8 @@ const achievements = [
 ];
 
 const About = () => {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
   return (
     <>
       <Helmet>
@@ -514,19 +518,22 @@ const About = () => {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <a 
-                    href="mailto:support@bytehubble.ai"
+                  <button
+                    type="button"
+                    onClick={() => setIsContactOpen(true)}
                     className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
                   >
                     Get in Touch
                     <TrendingUp size={18} />
-                  </a>
+                  </button>
                 </motion.div>
               </motion.div>
             </div>
           </section>
         </main>
         <Footer />
+
+        <ContactModal open={isContactOpen} onOpenChange={setIsContactOpen} />
       </div>
     </>
   );
