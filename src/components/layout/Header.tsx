@@ -1,20 +1,22 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "About", href: "/about" },
-  { label: "Solutions", href: "/#solutions" },
-  { label: "Industries", href: "/#industries" },
-  { label: "Products", href: "/#products" },
-  { label: "Training", href: "/training" },
-  { label: "Careers", href: "/careers" },
+  { label: "About", href: "/about", isExternal: false },
+  { label: "Solutions", href: "/#solutions", isExternal: false },
+  { label: "Industries", href: "/#industries", isExternal: false },
+  { label: "Products", href: "/#products", isExternal: false },
+  { label: "Training", href: "/training", isExternal: false },
+  { label: "Careers", href: "/careers", isExternal: false },
 ];
 
 export const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,6 +25,52 @@ export const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  // Handle hash navigation for same-page sections
+  const handleNavClick = (href: string) => {
+    setIsMobileMenuOpen(false);
+    
+    if (href.includes("#")) {
+      const [path, hash] = href.split("#");
+      
+      // If we're on the same page, scroll to section
+      if (path === "/" && location.pathname === "/") {
+        const element = document.getElementById(hash);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
+  };
+
+  const renderNavLink = (link: typeof navLinks[0]) => {
+    const isHashLink = link.href.includes("#");
+    
+    if (isHashLink) {
+      // For hash links, use Link for the path part
+      return (
+        <Link
+          key={link.label}
+          to={link.href}
+          onClick={() => handleNavClick(link.href)}
+          className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
+        >
+          {link.label}
+        </Link>
+      );
+    }
+    
+    return (
+      <Link
+        key={link.label}
+        to={link.href}
+        onClick={() => setIsMobileMenuOpen(false)}
+        className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
+      >
+        {link.label}
+      </Link>
+    );
+  };
 
   return (
     <header
@@ -35,35 +83,27 @@ export const Header = () => {
       <nav className="section-container">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-lg bg-neon-cyan flex items-center justify-center transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/30">
               <span className="text-primary-foreground font-heading font-bold text-xl">b</span>
             </div>
             <span className="font-heading font-semibold text-xl text-foreground">
               ByteHubble
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors duration-200 font-medium"
-              >
-                {link.label}
-              </a>
-            ))}
+            {navLinks.map(renderNavLink)}
           </div>
 
           {/* CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="ghost" size="sm">
-              Contact
+            <Button variant="ghost" size="sm" asChild>
+              <a href="mailto:support@bytehubble.ai">Contact</a>
             </Button>
-            <Button variant="glow" size="sm">
-              Get Started
+            <Button variant="glow" size="sm" asChild>
+              <a href="mailto:support@bytehubble.ai">Get Started</a>
             </Button>
           </div>
 
@@ -89,21 +129,21 @@ export const Header = () => {
           >
             <div className="section-container py-6 flex flex-col gap-4">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
-                  href={link.href}
+                  to={link.href}
                   className="text-muted-foreground hover:text-foreground transition-colors py-2 font-medium"
-                  onClick={() => setIsMobileMenuOpen(false)}
+                  onClick={() => handleNavClick(link.href)}
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <div className="flex flex-col gap-3 pt-4 border-t border-border">
-                <Button variant="outline" className="w-full">
-                  Contact
+                <Button variant="outline" className="w-full" asChild>
+                  <a href="mailto:support@bytehubble.ai">Contact</a>
                 </Button>
-                <Button variant="glow" className="w-full">
-                  Get Started
+                <Button variant="glow" className="w-full" asChild>
+                  <a href="mailto:support@bytehubble.ai">Get Started</a>
                 </Button>
               </div>
             </div>

@@ -1,26 +1,49 @@
+import { Link } from "react-router-dom";
 import { Mail, Linkedin, Twitter, Github } from "lucide-react";
 
 const footerLinks = {
   company: [
-    { label: "About", href: "/about" },
-    { label: "Careers", href: "/careers" },
-    { label: "Contact", href: "mailto:support@bytehubble.ai" },
+    { label: "About", href: "/about", isExternal: false },
+    { label: "Careers", href: "/careers", isExternal: false },
+    { label: "Contact", href: "mailto:support@bytehubble.ai", isExternal: true },
   ],
   solutions: [
-    { label: "AI Strategy", href: "/#solutions" },
-    { label: "Data Platforms", href: "/#solutions" },
-    { label: "Cloud Optimization", href: "/#solutions" },
-    { label: "Training Programs", href: "/training" },
+    { label: "AI Strategy", href: "/#solutions", isExternal: false },
+    { label: "Data Platforms", href: "/#solutions", isExternal: false },
+    { label: "Cloud Optimization", href: "/#solutions", isExternal: false },
+    { label: "Training Programs", href: "/training", isExternal: false },
   ],
   industries: [
-    { label: "Financial Services", href: "/#industries" },
-    { label: "Healthcare", href: "/#industries" },
-    { label: "Manufacturing", href: "/#industries" },
-    { label: "Retail", href: "/#industries" },
+    { label: "Financial Services", href: "/#industries", isExternal: false },
+    { label: "Healthcare", href: "/#industries", isExternal: false },
+    { label: "Manufacturing", href: "/#industries", isExternal: false },
+    { label: "Retail", href: "/#industries", isExternal: false },
   ],
 };
 
 const domains = ["bytehubble.ai", "bytehubble.com", "bytehubble.in"];
+
+const FooterLink = ({ link }: { link: { label: string; href: string; isExternal: boolean } }) => {
+  if (link.isExternal) {
+    return (
+      <a
+        href={link.href}
+        className="text-muted-foreground hover:text-foreground transition-colors"
+      >
+        {link.label}
+      </a>
+    );
+  }
+  
+  return (
+    <Link
+      to={link.href}
+      className="text-muted-foreground hover:text-foreground transition-colors"
+    >
+      {link.label}
+    </Link>
+  );
+};
 
 export const Footer = () => {
   return (
@@ -29,34 +52,40 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-6">
+            <Link to="/" className="flex items-center gap-3 mb-6 w-fit">
               <div className="w-10 h-10 rounded-lg bg-neon-cyan flex items-center justify-center">
                 <span className="text-primary-foreground font-heading font-bold text-xl">b</span>
               </div>
               <span className="font-heading font-semibold text-xl text-foreground">
                 ByteHubble
               </span>
-            </div>
+            </Link>
             <p className="text-muted-foreground mb-6 max-w-sm">
               Premium AI, Data, and Cloud Infrastructure solutions for enterprise transformation.
             </p>
             <div className="flex items-center gap-4">
               <a
-                href="#"
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={18} />
               </a>
               <a
-                href="#"
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                 aria-label="Twitter"
               >
                 <Twitter size={18} />
               </a>
               <a
-                href="#"
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
                 aria-label="GitHub"
               >
@@ -71,12 +100,7 @@ export const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
+                  <FooterLink link={link} />
                 </li>
               ))}
             </ul>
@@ -88,12 +112,7 @@ export const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.solutions.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
+                  <FooterLink link={link} />
                 </li>
               ))}
             </ul>
@@ -105,12 +124,7 @@ export const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.industries.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {link.label}
-                  </a>
+                  <FooterLink link={link} />
                 </li>
               ))}
             </ul>
