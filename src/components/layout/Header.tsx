@@ -8,6 +8,7 @@ const navLinks = [
   { label: "Industries", href: "/#industries" },
   { label: "Products", href: "/#products" },
   { label: "Training", href: "/training" },
+  { label: "Careers", href: "/careers" },
 ];
 
 export const Header = () => {

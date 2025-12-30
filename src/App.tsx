@@ -9,6 +9,7 @@ import Training from "./pages/Training";
 import CorporateTraining from "./pages/training/CorporateTraining";
 import InstitutionalPrograms from "./pages/training/InstitutionalPrograms";
 import ExecutiveAI from "./pages/training/ExecutiveAI";
+import Careers from "./pages/Careers";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/training/corporate" element={<CorporateTraining />} />
             <Route path="/training/institutional" element={<InstitutionalPrograms />} />
             <Route path="/training/executive" element={<ExecutiveAI />} />
+            <Route path="/careers" element={<Careers />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
