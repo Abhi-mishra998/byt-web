@@ -1,13 +1,78 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Helmet } from "react-helmet-async";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { Hero } from "@/components/sections/Hero";
+import { TrustStrip } from "@/components/sections/TrustStrip";
+import { Capabilities } from "@/components/sections/Capabilities";
+import { Impact } from "@/components/sections/Impact";
+import { Industries } from "@/components/sections/Industries";
+import { Founder } from "@/components/sections/Founder";
+import { Products } from "@/components/sections/Products";
+import { Training } from "@/components/sections/Training";
+import { FinalCTA } from "@/components/sections/FinalCTA";
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <>
+      <Helmet>
+        <title>ByteHubble | Enterprise AI, Data & Cloud Solutions</title>
+        <meta
+          name="description"
+          content="Transform your enterprise with ByteHubble's AI-native architectures, intelligent agents, and cloud platforms engineered for scale and security."
+        />
+        <meta name="keywords" content="Enterprise AI, Cloud Infrastructure, Data Platforms, AI Agents, Digital Transformation, Cloud Optimization" />
+        
+        {/* OpenGraph */}
+        <meta property="og:title" content="ByteHubble | Enterprise AI, Data & Cloud Solutions" />
+        <meta property="og:description" content="Transform your enterprise with AI-native architectures, intelligent agents, and cloud platforms engineered for scale." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://bytehubble.ai" />
+        
+        {/* Twitter */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="ByteHubble | Enterprise AI Solutions" />
+        <meta name="twitter:description" content="Premium AI, Data, and Cloud Infrastructure solutions for enterprise transformation." />
+        
+        {/* Canonical */}
+        <link rel="canonical" href="https://bytehubble.ai" />
+        
+        {/* JSON-LD Structured Data */}
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "ByteHubble Pvt. Ltd.",
+            "url": "https://bytehubble.ai",
+            "logo": "https://bytehubble.ai/logo.png",
+            "sameAs": [
+              "https://bytehubble.com",
+              "https://bytehubble.in"
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "email": "support@bytehubble.ai",
+              "contactType": "customer service"
+            }
+          })}
+        </script>
+      </Helmet>
+      
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main>
+          <Hero />
+          <TrustStrip />
+          <Capabilities />
+          <Impact />
+          <Industries />
+          <Founder />
+          <Products />
+          <Training />
+          <FinalCTA />
+        </main>
+        <Footer />
       </div>
-    </div>
+    </>
   );
 };
 
