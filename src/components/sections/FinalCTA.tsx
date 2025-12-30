@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const FinalCTA = () => {
   return (
@@ -31,13 +32,15 @@ export const FinalCTA = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="hero" size="xl" className="group">
-              <Calendar size={20} />
-              Schedule Strategy Call
-              <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+            <Button variant="hero" size="xl" className="group" asChild>
+              <a href="mailto:support@bytehubble.ai">
+                <Calendar size={20} />
+                Schedule Strategy Call
+                <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
-            <Button variant="hero-outline" size="xl">
-              View Solutions
+            <Button variant="hero-outline" size="xl" asChild>
+              <Link to="/#solutions">View Solutions</Link>
             </Button>
           </div>
         </motion.div>

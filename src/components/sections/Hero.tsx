@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export const Hero = () => {
   return (
@@ -53,13 +54,17 @@ export const Hero = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <Button variant="hero" size="xl" className="group">
-              Schedule a Consultation
-              <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+            <Button variant="hero" size="xl" className="group" asChild>
+              <a href="mailto:support@bytehubble.ai">
+                Schedule a Consultation
+                <ArrowRight className="group-hover:translate-x-1 transition-transform" />
+              </a>
             </Button>
-            <Button variant="hero-outline" size="xl" className="group">
-              <Play size={18} className="group-hover:scale-110 transition-transform" />
-              Watch Demo
+            <Button variant="hero-outline" size="xl" className="group" asChild>
+              <Link to="/#solutions">
+                <Play size={18} className="group-hover:scale-110 transition-transform" />
+                Explore Solutions
+              </Link>
             </Button>
           </motion.div>
         </div>

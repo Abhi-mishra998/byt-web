@@ -2,10 +2,9 @@ import { Mail, Linkedin, Twitter, Github } from "lucide-react";
 
 const footerLinks = {
   company: [
-    { label: "About", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Contact", href: "#" },
-    { label: "Blog", href: "#" },
+    { label: "About", href: "/about" },
+    { label: "Careers", href: "/careers" },
+    { label: "Contact", href: "mailto:support@bytehubble.ai" },
   ],
   solutions: [
     { label: "AI Strategy", href: "/#solutions" },
@@ -13,11 +12,11 @@ const footerLinks = {
     { label: "Cloud Optimization", href: "/#solutions" },
     { label: "Training Programs", href: "/training" },
   ],
-  resources: [
-    { label: "Documentation", href: "#" },
-    { label: "Case Studies", href: "#" },
-    { label: "Whitepapers", href: "#" },
-    { label: "Partners", href: "#" },
+  industries: [
+    { label: "Financial Services", href: "/#industries" },
+    { label: "Healthcare", href: "/#industries" },
+    { label: "Manufacturing", href: "/#industries" },
+    { label: "Retail", href: "/#industries" },
   ],
 };
 
@@ -100,11 +99,11 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Resources Links */}
+          {/* Industries Links */}
           <div>
-            <h4 className="font-heading font-semibold text-foreground mb-4">Resources</h4>
+            <h4 className="font-heading font-semibold text-foreground mb-4">Industries</h4>
             <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
+              {footerLinks.industries.map((link) => (
                 <li key={link.label}>
                   <a
                     href={link.href}
