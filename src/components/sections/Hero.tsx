@@ -227,6 +227,26 @@ export const Hero = () => {
         <div className="relative z-10 section-container pt-32 pb-20">
           <div className="max-w-4xl mx-auto text-center">
 
+            {/* Enterprise Badge */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="flex items-center justify-center gap-4 mb-8"
+            >
+              <motion.div 
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 backdrop-blur-sm"
+                whileHover={{ scale: 1.02 }}
+              >
+                <motion.div
+                  animate={{ scale: [1, 1.2, 1] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                  className="w-2 h-2 rounded-full bg-green-500"
+                />
+                <span className="text-sm text-foreground/90 font-medium">Trusted by 50+ Enterprises</span>
+              </motion.div>
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -262,16 +282,41 @@ export const Hero = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12"
+              className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-8"
             >
               Transform your enterprise with AI-native architectures, intelligent agents, 
               and cloud platforms engineered for scale and security.
             </motion.p>
 
+            {/* Quick Stats Row */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="flex flex-wrap items-center justify-center gap-6 mb-10"
+            >
+              {[
+                { value: "$40M+", label: "Cloud Costs Saved" },
+                { value: "99.9%", label: "Uptime SLA" },
+                { value: "18+", label: "Years Experience" },
+              ].map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.6 + index * 0.1 }}
+                  className="flex items-center gap-2 px-4 py-2 rounded-lg bg-card/30 backdrop-blur-sm border border-border/30"
+                >
+                  <span className="font-heading font-bold text-primary">{stat.value}</span>
+                  <span className="text-sm text-muted-foreground">{stat.label}</span>
+                </motion.div>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4"
             >
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
