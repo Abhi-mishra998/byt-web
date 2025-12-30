@@ -1,30 +1,38 @@
+import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Mail, Linkedin, Twitter, Github } from "lucide-react";
 import bytehubbleLogo from "@/assets/bytehubble-logo.png";
+import { ContactModal } from "@/components/ContactModal";
 
 const footerLinks = {
   company: [
-    { label: "About", href: "/about", isExternal: false, isHash: false },
-    { label: "Careers", href: "/careers", isExternal: false, isHash: false },
-    { label: "Contact", href: "mailto:support@bytehubble.ai", isExternal: true, isHash: false },
+    { label: "About", href: "/about", isExternal: false, isHash: false, isContact: false },
+    { label: "Careers", href: "/careers", isExternal: false, isHash: false, isContact: false },
+    { label: "Contact", href: "#", isExternal: false, isHash: false, isContact: true },
   ],
   solutions: [
-    { label: "AI Strategy", href: "/#solutions", isExternal: false, isHash: true },
-    { label: "Data Platforms", href: "/#solutions", isExternal: false, isHash: true },
-    { label: "Cloud Optimization", href: "/#solutions", isExternal: false, isHash: true },
-    { label: "Training Programs", href: "/training", isExternal: false, isHash: false },
+    { label: "AI Strategy", href: "/#solutions", isExternal: false, isHash: true, isContact: false },
+    { label: "Data Platforms", href: "/#solutions", isExternal: false, isHash: true, isContact: false },
+    { label: "Cloud Optimization", href: "/#solutions", isExternal: false, isHash: true, isContact: false },
+    { label: "Training Programs", href: "/training", isExternal: false, isHash: false, isContact: false },
   ],
   industries: [
-    { label: "Financial Services", href: "/#industries", isExternal: false, isHash: true },
-    { label: "Healthcare", href: "/#industries", isExternal: false, isHash: true },
-    { label: "Manufacturing", href: "/#industries", isExternal: false, isHash: true },
-    { label: "Retail", href: "/#industries", isExternal: false, isHash: true },
+    { label: "Financial Services", href: "/#industries", isExternal: false, isHash: true, isContact: false },
+    { label: "Healthcare", href: "/#industries", isExternal: false, isHash: true, isContact: false },
+    { label: "Manufacturing", href: "/#industries", isExternal: false, isHash: true, isContact: false },
+    { label: "Retail", href: "/#industries", isExternal: false, isHash: true, isContact: false },
   ],
 };
 
 const domains = ["bytehubble.ai", "bytehubble.com", "bytehubble.in"];
 
-const FooterLink = ({ link }: { link: { label: string; href: string; isExternal: boolean; isHash: boolean } }) => {
+const FooterLink = ({ 
+  link, 
+  onContactClick 
+}: { 
+  link: { label: string; href: string; isExternal: boolean; isHash: boolean; isContact: boolean };
+  onContactClick: () => void;
+}) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -33,13 +41,11 @@ const FooterLink = ({ link }: { link: { label: string; href: string; isExternal:
     const [path, hash] = href.split("#");
     
     if (location.pathname === "/") {
-      // Already on home page, just scroll to section
       const element = document.getElementById(hash);
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
       }
     } else {
-      // Navigate to home page first, then scroll
       navigate("/");
       setTimeout(() => {
         const element = document.getElementById(hash);
@@ -49,6 +55,17 @@ const FooterLink = ({ link }: { link: { label: string; href: string; isExternal:
       }, 100);
     }
   };
+
+  if (link.isContact) {
+    return (
+      <button
+        onClick={onContactClick}
+        className="text-muted-foreground hover:text-foreground transition-colors text-left"
+      >
+        {link.label}
+      </button>
+    );
+  }
 
   if (link.isExternal) {
     return (
@@ -83,6 +100,8 @@ const FooterLink = ({ link }: { link: { label: string; href: string; isExternal:
 };
 
 export const Footer = () => {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
   return (
     <footer className="bg-card border-t border-border">
       <div className="section-container py-16">
@@ -139,7 +158,7 @@ export const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.label}>
-                  <FooterLink link={link} />
+                  <FooterLink link={link} onContactClick={() => setIsContactOpen(true)} />
                 </li>
               ))}
             </ul>
@@ -151,7 +170,7 @@ export const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.solutions.map((link) => (
                 <li key={link.label}>
-                  <FooterLink link={link} />
+                  <FooterLink link={link} onContactClick={() => setIsContactOpen(true)} />
                 </li>
               ))}
             </ul>
@@ -163,7 +182,7 @@ export const Footer = () => {
             <ul className="space-y-3">
               {footerLinks.industries.map((link) => (
                 <li key={link.label}>
-                  <FooterLink link={link} />
+                  <FooterLink link={link} onContactClick={() => setIsContactOpen(true)} />
                 </li>
               ))}
             </ul>
@@ -192,6 +211,8 @@ export const Footer = () => {
           © {new Date().getFullYear()} ByteHubble Pvt. Ltd. All rights reserved.
         </div>
       </div>
+
+      <ContactModal open={isContactOpen} onOpenChange={setIsContactOpen} />
     </footer>
   );
 };
