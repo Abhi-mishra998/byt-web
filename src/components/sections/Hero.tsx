@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowRight, Play } from "lucide-react";
 
 export const Hero = () => {
   return (
@@ -77,26 +76,6 @@ export const Hero = () => {
       {/* Content */}
       <div className="relative z-10 section-container pt-32 pb-20">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, type: "spring" }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-8 backdrop-blur-sm">
-              <motion.span 
-                animate={{ rotate: 360 }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              >
-                <Sparkles className="w-4 h-4" />
-              </motion.span>
-              Enterprise AI Solutions
-              <motion.span 
-                className="w-2 h-2 rounded-full bg-primary"
-                animate={{ scale: [1, 1.5, 1] }}
-                transition={{ duration: 1.5, repeat: Infinity }}
-              />
-            </div>
-          </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 40 }}
@@ -142,30 +121,31 @@ export const Hero = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button variant="hero" size="xl" className="group relative overflow-hidden" asChild>
+              <Button variant="hero" size="xl" className="group" asChild>
                 <a href="mailto:support@bytehubble.ai">
-                  <span className="relative z-10 flex items-center gap-2">
-                    Schedule a Consultation
-                    <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-                  </span>
-                  <motion.span
-                    className="absolute inset-0 bg-gradient-to-r from-primary via-neon-cyan to-primary bg-[length:200%_100%]"
-                    animate={{ backgroundPosition: ["0%", "100%", "0%"] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                  />
+                  Schedule a Consultation
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </a>
               </Button>
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Button variant="hero-outline" size="xl" className="group backdrop-blur-sm" asChild>
-                <Link to="/#solutions">
-                  <Play size={18} className="group-hover:scale-110 transition-transform" />
-                  Explore Solutions
-                </Link>
+              <Button 
+                variant="hero-outline" 
+                size="xl" 
+                className="group backdrop-blur-sm"
+                onClick={() => {
+                  const element = document.getElementById("solutions");
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                  }
+                }}
+              >
+                <Play size={18} className="group-hover:scale-110 transition-transform" />
+                Explore Solutions
               </Button>
             </motion.div>
           </motion.div>
