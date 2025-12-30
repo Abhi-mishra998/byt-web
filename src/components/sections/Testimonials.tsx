@@ -253,32 +253,35 @@ export const Testimonials = () => {
         >
           <p className="text-center text-sm text-muted-foreground mb-6">Trusted by enterprises worldwide</p>
           <div className="flex flex-wrap justify-center items-center gap-8">
-            {testimonials.map((t, index) => (
-              <motion.div
-                key={t.id}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -4 }}
-                className={`flex items-center gap-3 px-6 py-3 rounded-xl border transition-all cursor-pointer ${
-                  index === activeIndex 
-                    ? "bg-primary/10 border-primary/40" 
-                    : "bg-card/50 border-border/50 hover:border-primary/30"
-                }`}
-                onClick={() => setActiveIndex(index)}
-              >
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
-                  index === activeIndex ? "bg-primary/20" : "bg-secondary"
-                }`}>
-                  <t.icon className={`w-5 h-5 ${index === activeIndex ? "text-primary" : "text-muted-foreground"}`} />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground text-sm">{t.company}</p>
-                  <p className="text-xs text-muted-foreground">{t.industry}</p>
-                </div>
-              </motion.div>
-            ))}
+            {testimonials.map((t, index) => {
+              const IconComponent = t.icon;
+              return (
+                <motion.div
+                  key={t.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ y: -4 }}
+                  className={`flex items-center gap-3 px-6 py-3 rounded-xl border transition-all cursor-pointer ${
+                    index === activeIndex 
+                      ? "bg-primary/10 border-primary/40" 
+                      : "bg-card/50 border-border/50 hover:border-primary/30"
+                  }`}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center ${
+                    index === activeIndex ? "bg-primary/20" : "bg-secondary"
+                  }`}>
+                    <IconComponent className={`w-5 h-5 ${index === activeIndex ? "text-primary" : "text-muted-foreground"}`} />
+                  </div>
+                  <div>
+                    <p className="font-medium text-foreground text-sm">{t.company}</p>
+                    <p className="text-xs text-muted-foreground">{t.industry}</p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
@@ -304,54 +307,57 @@ export const Testimonials = () => {
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            {caseStudies.map((study, index) => (
-              <motion.div
-                key={study.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -6 }}
-                className="glass-card rounded-2xl p-6 group hover:border-primary/40 transition-all"
-              >
-                {/* Icon & Industry */}
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center group-hover:scale-110 transition-transform">
-                    <study.icon className="w-6 h-6 text-primary" />
+            {caseStudies.map((study, index) => {
+              const StudyIcon = study.icon;
+              return (
+                <motion.div
+                  key={study.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  whileHover={{ y: -6 }}
+                  className="glass-card rounded-2xl p-6 group hover:border-primary/40 transition-all"
+                >
+                  {/* Icon & Industry */}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <StudyIcon className="w-6 h-6 text-primary" />
+                    </div>
+                    <span className="text-xs px-3 py-1 rounded-full bg-secondary text-muted-foreground">{study.industry}</span>
                   </div>
-                  <span className="text-xs px-3 py-1 rounded-full bg-secondary text-muted-foreground">{study.industry}</span>
-                </div>
 
-                {/* Title */}
-                <h4 className="font-heading text-lg font-semibold text-foreground mb-4 group-hover:text-primary transition-colors">
-                  {study.title}
-                </h4>
+                  {/* Title */}
+                  <h4 className="font-heading text-lg font-semibold text-foreground mb-4 group-hover:text-primary transition-colors">
+                    {study.title}
+                  </h4>
 
-                {/* Challenge & Solution */}
-                <div className="space-y-3 mb-4">
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Challenge</p>
-                    <p className="text-sm text-foreground/80">{study.challenge}</p>
+                  {/* Challenge & Solution */}
+                  <div className="space-y-3 mb-4">
+                    <div>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Challenge</p>
+                      <p className="text-sm text-foreground/80">{study.challenge}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Solution</p>
+                      <p className="text-sm text-foreground/80">{study.solution}</p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Solution</p>
-                    <p className="text-sm text-foreground/80">{study.solution}</p>
-                  </div>
-                </div>
 
-                {/* Results */}
-                <div className="pt-4 border-t border-border/50">
-                  <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Results</p>
-                  <div className="flex flex-wrap gap-2">
-                    {study.results.map((result, i) => (
-                      <span key={i} className="text-xs px-2 py-1 rounded-lg bg-green-500/10 text-green-500 font-medium">
-                        {result}
-                      </span>
-                    ))}
+                  {/* Results */}
+                  <div className="pt-4 border-t border-border/50">
+                    <p className="text-xs text-muted-foreground uppercase tracking-wide mb-2">Results</p>
+                    <div className="flex flex-wrap gap-2">
+                      {study.results.map((result, i) => (
+                        <span key={i} className="text-xs px-2 py-1 rounded-lg bg-green-500/10 text-green-500 font-medium">
+                          {result}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
