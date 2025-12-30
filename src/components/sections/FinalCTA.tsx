@@ -1,8 +1,12 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Calendar, Sparkles, Zap, Shield } from "lucide-react";
+import { ContactModal } from "@/components/ContactModal";
 
 export const FinalCTA = () => {
+  const [isContactOpen, setIsContactOpen] = useState(false);
+
   const scrollToSolutions = () => {
     const element = document.getElementById("solutions");
     if (element) {
@@ -128,13 +132,16 @@ export const FinalCTA = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              <Button variant="hero" size="xl" className="group relative overflow-hidden" asChild>
-                <a href="mailto:support@bytehubble.ai">
-                  <span className="absolute inset-0 bg-gradient-to-r from-primary/0 via-white/20 to-primary/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                  <Calendar size={20} />
-                  Schedule Strategy Call
-                  <ArrowRight className="group-hover:translate-x-1 transition-transform" />
-                </a>
+              <Button 
+                variant="hero" 
+                size="xl" 
+                className="group relative overflow-hidden" 
+                onClick={() => setIsContactOpen(true)}
+              >
+                <span className="absolute inset-0 bg-gradient-to-r from-primary/0 via-white/20 to-primary/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+                <Calendar size={20} />
+                Schedule Strategy Call
+                <ArrowRight className="group-hover:translate-x-1 transition-transform" />
               </Button>
             </motion.div>
             <motion.div
@@ -173,6 +180,8 @@ export const FinalCTA = () => {
           </motion.div>
         </motion.div>
       </div>
+
+      <ContactModal open={isContactOpen} onOpenChange={setIsContactOpen} />
     </section>
   );
 };
