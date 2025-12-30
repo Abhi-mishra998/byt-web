@@ -6,6 +6,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import Training from "./pages/Training";
+import CorporateTraining from "./pages/training/CorporateTraining";
+import InstitutionalPrograms from "./pages/training/InstitutionalPrograms";
+import ExecutiveAI from "./pages/training/ExecutiveAI";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -20,6 +23,9 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/training" element={<Training />} />
+            <Route path="/training/corporate" element={<CorporateTraining />} />
+            <Route path="/training/institutional" element={<InstitutionalPrograms />} />
+            <Route path="/training/executive" element={<ExecutiveAI />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
