@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ContactModal } from "@/components/ContactModal";
+import bytehubbleLogo from "@/assets/bytehubble-logo.png";
 
 const navLinks = [
   { label: "Solutions", href: "/#solutions", isExternal: false },
@@ -87,9 +88,11 @@ export const Header = () => {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-lg bg-neon-cyan flex items-center justify-center transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/30">
-                <span className="text-primary-foreground font-heading font-bold text-xl">b</span>
-              </div>
+              <img 
+                src={bytehubbleLogo} 
+                alt="ByteHubble Logo" 
+                className="w-10 h-10 rounded-lg transition-all duration-300 group-hover:shadow-lg group-hover:shadow-primary/30"
+              />
               <span className="font-heading font-semibold text-xl text-foreground">
                 ByteHubble
               </span>

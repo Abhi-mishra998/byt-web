@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Mail, Linkedin, Twitter, Github } from "lucide-react";
+import bytehubbleLogo from "@/assets/bytehubble-logo.png";
 
 const footerLinks = {
   company: [
@@ -53,9 +54,11 @@ export const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link to="/" className="flex items-center gap-3 mb-6 w-fit">
-              <div className="w-10 h-10 rounded-lg bg-neon-cyan flex items-center justify-center">
-                <span className="text-primary-foreground font-heading font-bold text-xl">b</span>
-              </div>
+              <img 
+                src={bytehubbleLogo} 
+                alt="ByteHubble Logo" 
+                className="w-10 h-10 rounded-lg"
+              />
               <span className="font-heading font-semibold text-xl text-foreground">
                 ByteHubble
               </span>
