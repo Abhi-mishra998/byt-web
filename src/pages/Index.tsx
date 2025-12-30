@@ -8,6 +8,7 @@ import { EnterpriseMetrics } from "@/components/sections/EnterpriseMetrics";
 import { Solutions } from "@/components/sections/Solutions";
 import { Impact } from "@/components/sections/Impact";
 import { Industries } from "@/components/sections/Industries";
+import { Testimonials } from "@/components/sections/Testimonials";
 import { Founder } from "@/components/sections/Founder";
 import { Products } from "@/components/sections/Products";
 import { FinalCTA } from "@/components/sections/FinalCTA";
@@ -68,6 +69,7 @@ const Index = () => {
           <Solutions />
           <Impact />
           <Industries />
+          <Testimonials />
           <Founder />
           <Products />
           <FinalCTA />
