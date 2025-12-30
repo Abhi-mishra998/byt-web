@@ -64,12 +64,12 @@ const Index = () => {
         <main>
           <Hero />
           <TrustStrip />
+          <Testimonials />
           <EnterpriseDashboard />
           <EnterpriseMetrics />
           <Solutions />
           <Impact />
           <Industries />
-          <Testimonials />
           <Founder />
           <Products />
           <FinalCTA />

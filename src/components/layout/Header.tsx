@@ -9,6 +9,7 @@ import bytehubbleLogo from "@/assets/bytehubble-logo.png";
 const navLinks = [
   { label: "Solutions", href: "/#solutions", isExternal: false },
   { label: "Industries", href: "/#industries", isExternal: false },
+  { label: "Testimonials", href: "/#testimonials", isExternal: false },
   { label: "Products", href: "/#products", isExternal: false },
   { label: "Training", href: "/training", isExternal: false },
   { label: "Careers", href: "/careers", isExternal: false },

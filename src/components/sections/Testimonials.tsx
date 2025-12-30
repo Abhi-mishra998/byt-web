@@ -106,7 +106,7 @@ export const Testimonials = () => {
   };
 
   return (
-    <section className="py-24 bg-card/50 relative overflow-hidden">
+    <section id="testimonials" className="py-24 bg-card/50 relative overflow-hidden">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-grid opacity-10" />
       <motion.div 
