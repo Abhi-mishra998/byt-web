@@ -9,6 +9,7 @@ import Training from "./pages/Training";
 import CorporateTraining from "./pages/training/CorporateTraining";
 import InstitutionalPrograms from "./pages/training/InstitutionalPrograms";
 import ExecutiveAI from "./pages/training/ExecutiveAI";
+import EnterpriseGenerativeAI from "./pages/training/EnterpriseGenerativeAI";
 import Careers from "./pages/Careers";
 import About from "./pages/About";
 import NotFound from "./pages/NotFound";
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/training" element={<Training />} />
             <Route path="/training/corporate" element={<CorporateTraining />} />
+            <Route path="/training/corporate/enterprise-generative-ai" element={<EnterpriseGenerativeAI />} />
             <Route path="/training/institutional" element={<InstitutionalPrograms />} />
             <Route path="/training/executive" element={<ExecutiveAI />} />
             <Route path="/careers" element={<Careers />} />
