@@ -4,11 +4,11 @@ import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ContactModal } from "@/components/ContactModal";
-import { 
-  Target, 
-  Shield, 
-  Layers, 
-  Database, 
+import {
+  Target,
+  Shield,
+  Layers,
+  Database,
   Handshake,
   Award,
   Building2,
@@ -16,7 +16,7 @@ import {
   TrendingUp,
   Zap,
   Users,
-  CheckCircle2
+  CheckCircle2,
 } from "lucide-react";
 
 import heroImage from "@/assets/about/about-hero.png";
@@ -58,7 +58,7 @@ const values = [
 ];
 
 const leadershipStats = [
-  { value: "18+", label: "Years Experience", icon: TrendingUp },
+  { value: "20+", label: "Years Experience", icon: TrendingUp },
   { value: "$40M+", label: "Cost Optimization", icon: Zap },
   { value: "Fortune 500", label: "Enterprise Clients", icon: Building2 },
   { value: "Gov. of India", label: "Advisory Roles", icon: Users },
@@ -82,13 +82,19 @@ const About = () => {
           name="description"
           content="ByteHubble is an enterprise AI, Data, and Cloud Infrastructure company helping organizations design, build, and scale intelligent digital systems."
         />
-        <meta name="keywords" content="Enterprise AI, Cloud Infrastructure, Data Engineering, Digital Transformation, AI Architecture" />
-        
+        <meta
+          name="keywords"
+          content="Enterprise AI, Cloud Infrastructure, Data Engineering, Digital Transformation, AI Architecture"
+        />
+
         <meta property="og:title" content="About ByteHubble" />
-        <meta property="og:description" content="Enterprise AI, Data, and Cloud Infrastructure company building scalable, secure digital systems." />
+        <meta
+          property="og:description"
+          content="Enterprise AI, Data, and Cloud Infrastructure company building scalable, secure digital systems."
+        />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://bytehubble.ai/about" />
-        
+
         <link rel="canonical" href="https://bytehubble.ai/about" />
       </Helmet>
 
@@ -99,9 +105,9 @@ const About = () => {
           <section className="relative overflow-hidden">
             {/* Background Image */}
             <div className="absolute inset-0">
-              <img 
-                src={heroImage} 
-                alt="ByteHubble Headquarters" 
+              <img
+                src={heroImage}
+                alt="ByteHubble Headquarters"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/60" />
@@ -109,10 +115,10 @@ const About = () => {
             </div>
 
             {/* Animated Effects */}
-            <motion.div 
+            <motion.div
               animate={{ opacity: [0.3, 0.5, 0.3] }}
               transition={{ duration: 4, repeat: Infinity }}
-              className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" 
+              className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]"
             />
 
             {/* Floating Particles */}
@@ -141,18 +147,16 @@ const About = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="max-w-4xl"
-              >
+                className="max-w-4xl">
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", duration: 0.6 }}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6"
-                >
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
                   <Building2 className="w-4 h-4" />
                   Company
                 </motion.div>
-                
+
                 <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
                   About{" "}
                   <span className="relative inline-block">
@@ -166,7 +170,9 @@ const About = () => {
                   </span>
                 </h1>
                 <p className="text-muted-foreground text-lg md:text-xl leading-relaxed max-w-3xl">
-                  ByteHubble is an enterprise AI, Data, and Cloud Infrastructure company helping organizations design, build, and scale intelligent digital systems.
+                  ByteHubble is an enterprise AI, Data, and Cloud Infrastructure
+                  company helping organizations design, build, and scale
+                  intelligent digital systems.
                 </p>
               </motion.div>
             </div>
@@ -176,14 +182,13 @@ const About = () => {
           <section className="relative py-20 md:py-28 overflow-hidden">
             <div className="absolute inset-0 bg-card" />
             <div className="absolute inset-0 bg-grid opacity-10" />
-            
+
             <div className="section-container relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
+                transition={{ duration: 0.6 }}>
                 <div className="grid lg:grid-cols-2 gap-12 items-center">
                   {/* Mission Content */}
                   <div>
@@ -192,18 +197,20 @@ const About = () => {
                       whileInView={{ scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ type: "spring", duration: 0.6 }}
-                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-medium mb-6"
-                    >
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/30 text-accent text-sm font-medium mb-6">
                       <Target className="w-4 h-4" />
                       Our Mission
                     </motion.div>
                     <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
-                      Empowering Digital <span className="text-gradient">Transformation</span>
+                      Empowering Digital{" "}
+                      <span className="text-gradient">Transformation</span>
                     </h2>
                     <p className="text-foreground/90 text-xl leading-relaxed mb-8">
-                      Empowering startups, enterprises, and institutions to build scalable, secure, and data-driven products through innovation, strategy, and AI excellence.
+                      Empowering startups, enterprises, and institutions to
+                      build scalable, secure, and data-driven products through
+                      innovation, strategy, and AI excellence.
                     </p>
-                    
+
                     {/* Mission Stats */}
                     <div className="grid grid-cols-3 gap-4">
                       {[
@@ -217,10 +224,13 @@ const About = () => {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: 0.2 + index * 0.1 }}
-                          className="text-center"
-                        >
-                          <p className="font-heading text-2xl font-bold text-primary">{stat.value}</p>
-                          <p className="text-xs text-muted-foreground">{stat.label}</p>
+                          className="text-center">
+                          <p className="font-heading text-2xl font-bold text-primary">
+                            {stat.value}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {stat.label}
+                          </p>
                         </motion.div>
                       ))}
                     </div>
@@ -232,12 +242,11 @@ const About = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6, delay: 0.2 }}
-                    className="relative"
-                  >
+                    className="relative">
                     <div className="relative rounded-2xl overflow-hidden">
-                      <img 
-                        src={missionBg} 
-                        alt="AI Network" 
+                      <img
+                        src={missionBg}
+                        alt="AI Network"
                         className="w-full h-80 object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-card via-transparent to-transparent" />
@@ -248,15 +257,18 @@ const About = () => {
                       whileInView={{ opacity: 1, scale: 1 }}
                       viewport={{ once: true }}
                       transition={{ delay: 0.5 }}
-                      className="absolute -bottom-6 -left-6 glass-card rounded-2xl p-4 border border-border/50"
-                    >
+                      className="absolute -bottom-6 -left-6 glass-card rounded-2xl p-4 border border-border/50">
                       <div className="flex items-center gap-3">
                         <div className="w-12 h-12 rounded-xl bg-primary/20 flex items-center justify-center">
                           <Zap className="w-6 h-6 text-primary" />
                         </div>
                         <div>
-                          <p className="font-heading font-bold text-foreground">AI-First</p>
-                          <p className="text-xs text-muted-foreground">Approach</p>
+                          <p className="font-heading font-bold text-foreground">
+                            AI-First
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            Approach
+                          </p>
                         </div>
                       </div>
                     </motion.div>
@@ -270,24 +282,25 @@ const About = () => {
           <section className="relative py-20 md:py-28 overflow-hidden">
             <div className="absolute inset-0 bg-background" />
             <div className="absolute inset-0 bg-dots opacity-20" />
-            <motion.div 
+            <motion.div
               animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.1, 0.05] }}
               transition={{ duration: 8, repeat: Infinity }}
-              className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px]" 
+              className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 rounded-full blur-[150px]"
             />
-            
+
             <div className="section-container relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-center mb-16"
-              >
+                className="text-center mb-16">
                 <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
-                  Leadership with <span className="text-gradient">Proven Impact</span>
+                  Leadership with{" "}
+                  <span className="text-gradient">Proven Impact</span>
                 </h2>
                 <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                  Guided by experience building and scaling enterprise systems globally
+                  Guided by experience building and scaling enterprise systems
+                  globally
                 </p>
               </motion.div>
 
@@ -298,32 +311,41 @@ const About = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}
-                  className="lg:col-span-2"
-                >
+                  className="lg:col-span-2">
                   <div className="glass-card rounded-2xl overflow-hidden">
-                    <div className="relative h-72">
-                      <img 
-                        src={founderBg} 
-                        alt="Suresh Babu Avula" 
-                        className="w-full h-full object-cover"
+                    <div className="relative">
+                      <img
+                        src={founderBg}
+                        alt="Suresh Babu Avula"
+                        className="w-full aspect-[4/5] object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/50 to-transparent" />
-                      
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/40 to-transparent" />
+
                       {/* Name overlay */}
                       <div className="absolute bottom-0 left-0 right-0 p-6">
                         <h3 className="font-heading text-2xl font-bold text-foreground mb-1">
                           Suresh Babu Avula
                         </h3>
-                        <p className="text-primary font-medium">Founder & CEO</p>
-                        <p className="text-muted-foreground text-sm">ByteHubble Pvt. Ltd.</p>
+                        <p className="text-primary font-medium">
+                          Founder & CEO
+                        </p>
+                        <p className="text-muted-foreground text-sm">
+                          ByteHubble Pvt. Ltd.
+                        </p>
                       </div>
                     </div>
-                    
+
                     {/* Tags */}
                     <div className="p-6 pt-0">
                       <div className="flex flex-wrap gap-2 mt-4">
-                        {["Enterprise AI Architect", "Fractional CTO", "Tech Entrepreneur"].map((tag) => (
-                          <span key={tag} className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                        {[
+                          "Enterprise AI Architect",
+                          "Fractional CTO",
+                          "Tech Entrepreneur",
+                        ].map((tag) => (
+                          <span
+                            key={tag}
+                            className="text-xs px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
                             {tag}
                           </span>
                         ))}
@@ -338,19 +360,25 @@ const About = () => {
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.2 }}
-                  className="lg:col-span-3"
-                >
+                  className="lg:col-span-3">
                   <div className="glass-card rounded-2xl p-8 h-full">
                     <p className="text-foreground/90 leading-relaxed mb-6">
-                      Tech entrepreneur and enterprise AI architect with 18+ years of experience leading digital transformation, AI, and multi-cloud data strategies. Built and scaled products across AI, Blockchain, and FinTech.
+                      Tech entrepreneur and enterprise AI architect with 18+
+                      years of experience leading digital transformation, AI,
+                      and multi-cloud data strategies. Built and scaled products
+                      across AI, Blockchain, and FinTech.
                     </p>
                     <p className="text-foreground/90 leading-relaxed mb-8">
-                      Delivered $40+ Million in cloud and infrastructure cost optimization globally. Advisor to Government of India initiatives and Fortune 500 enterprises.
+                      Delivered $40+ Million in cloud and infrastructure cost
+                      optimization globally. Advisor to Government of India
+                      initiatives and Fortune 500 enterprises.
                     </p>
 
                     {/* Achievements */}
                     <div className="mb-8">
-                      <h4 className="font-heading font-semibold text-foreground mb-4">Key Achievements</h4>
+                      <h4 className="font-heading font-semibold text-foreground mb-4">
+                        Key Achievements
+                      </h4>
                       <div className="grid sm:grid-cols-2 gap-3">
                         {achievements.map((achievement, index) => (
                           <motion.div
@@ -359,10 +387,14 @@ const About = () => {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.3 + index * 0.1 }}
-                            className="flex items-start gap-2"
-                          >
-                            <CheckCircle2 size={16} className="text-primary mt-0.5 shrink-0" />
-                            <span className="text-sm text-muted-foreground">{achievement}</span>
+                            className="flex items-start gap-2">
+                            <CheckCircle2
+                              size={16}
+                              className="text-primary mt-0.5 shrink-0"
+                            />
+                            <span className="text-sm text-muted-foreground">
+                              {achievement}
+                            </span>
                           </motion.div>
                         ))}
                       </div>
@@ -378,8 +410,7 @@ const About = () => {
                           viewport={{ once: true }}
                           transition={{ delay: 0.4 + index * 0.1 }}
                           whileHover={{ y: -4, scale: 1.02 }}
-                          className="p-4 rounded-xl bg-secondary/30 border border-border/50 text-center hover:border-primary/40 transition-all"
-                        >
+                          className="p-4 rounded-xl bg-secondary/30 border border-border/50 text-center hover:border-primary/40 transition-all">
                           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center mx-auto mb-2">
                             <stat.icon className="w-4 h-4 text-primary" />
                           </div>
@@ -402,14 +433,13 @@ const About = () => {
           <section className="relative py-20 md:py-28 overflow-hidden">
             <div className="absolute inset-0 bg-card" />
             <div className="absolute inset-0 bg-grid opacity-10" />
-            
+
             <div className="section-container relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-16"
-              >
+                className="mb-16">
                 <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
                   Our Vision & <span className="text-gradient">Values</span>
                 </h2>
@@ -423,14 +453,13 @@ const About = () => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-12"
-              >
+                className="mb-12">
                 <div className="glass-card rounded-2xl overflow-hidden">
                   <div className="grid lg:grid-cols-2">
                     <div className="relative h-64 lg:h-auto">
-                      <img 
-                        src={visionBg} 
-                        alt="Global Vision" 
+                      <img
+                        src={visionBg}
+                        alt="Global Vision"
                         className="w-full h-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent to-card lg:bg-gradient-to-r lg:from-transparent lg:to-card" />
@@ -438,14 +467,18 @@ const About = () => {
                     <div className="p-8 md:p-12 flex flex-col justify-center">
                       <div className="flex items-center gap-3 mb-6">
                         <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center">
-                          <Globe className="w-6 h-6 text-accent" strokeWidth={1.5} />
+                          <Globe
+                            className="w-6 h-6 text-accent"
+                            strokeWidth={1.5}
+                          />
                         </div>
                         <h3 className="font-heading text-xl font-semibold text-foreground">
                           Vision
                         </h3>
                       </div>
                       <p className="text-foreground/90 text-xl md:text-2xl leading-relaxed font-light">
-                        To become a trusted global partner for building intelligent, secure, and scalable AI-driven enterprises.
+                        To become a trusted global partner for building
+                        intelligent, secure, and scalable AI-driven enterprises.
                       </p>
                     </div>
                   </div>
@@ -460,15 +493,17 @@ const About = () => {
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                  >
-                    <motion.div 
+                    transition={{ duration: 0.5, delay: index * 0.1 }}>
+                    <motion.div
                       whileHover={{ y: -8, scale: 1.02 }}
                       transition={{ type: "spring", stiffness: 300 }}
-                      className="glass-card rounded-2xl p-6 h-full hover:border-primary/40 transition-all duration-300 group"
-                    >
-                      <div className={`w-12 h-12 rounded-xl bg-${value.color}/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                        <value.icon className={`w-6 h-6 text-${value.color}`} strokeWidth={1.5} />
+                      className="glass-card rounded-2xl p-6 h-full hover:border-primary/40 transition-all duration-300 group">
+                      <div
+                        className={`w-12 h-12 rounded-xl bg-${value.color}/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                        <value.icon
+                          className={`w-6 h-6 text-${value.color}`}
+                          strokeWidth={1.5}
+                        />
                       </div>
                       <h4 className="font-heading font-semibold text-foreground mb-2">
                         {value.title}
@@ -486,43 +521,43 @@ const About = () => {
           {/* Closing CTA */}
           <section className="relative py-20 md:py-28 overflow-hidden">
             <div className="absolute inset-0 bg-background" />
-            <motion.div 
+            <motion.div
               animate={{ scale: [1, 1.3, 1], opacity: [0.1, 0.2, 0.1] }}
               transition={{ duration: 6, repeat: Infinity }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" 
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]"
             />
-            
+
             <div className="section-container relative z-10">
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-center max-w-3xl mx-auto"
-              >
+                className="text-center max-w-3xl mx-auto">
                 <motion.div
                   initial={{ scale: 0 }}
                   whileInView={{ scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ type: "spring", duration: 0.6 }}
-                  className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 mx-auto"
-                >
-                  <TrendingUp className="w-8 h-8 text-primary" strokeWidth={1.5} />
+                  className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-8 mx-auto">
+                  <TrendingUp
+                    className="w-8 h-8 text-primary"
+                    strokeWidth={1.5}
+                  />
                 </motion.div>
                 <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-6">
                   Ready to <span className="text-gradient">Partner</span>?
                 </h2>
                 <p className="text-foreground/90 text-xl leading-relaxed mb-8">
-                  ByteHubble partners with organizations that take AI, data, and infrastructure seriously.
+                  ByteHubble partners with organizations that take AI, data, and
+                  infrastructure seriously.
                 </p>
                 <motion.div
                   whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
+                  whileTap={{ scale: 0.95 }}>
                   <button
                     type="button"
                     onClick={() => setIsContactOpen(true)}
-                    className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
-                  >
+                    className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors">
                     Get in Touch
                     <TrendingUp size={18} />
                   </button>
