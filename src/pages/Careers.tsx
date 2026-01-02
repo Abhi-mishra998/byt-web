@@ -2,605 +2,557 @@ import { Helmet } from "react-helmet-async";
 import { motion } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { useState } from "react";
 import {
   Briefcase,
   GraduationCap,
   Users,
   ArrowRight,
+  MapPin,
+  Clock,
   Building2,
-  Shield,
-  BookOpen,
-  Target,
-  Layers,
-  Cpu,
+  Code,
+  Database,
+  Cloud,
+  Brain,
   TrendingUp,
   Heart,
   Award,
-  Clock,
   DollarSign,
-  Zap,
   Globe,
   CheckCircle,
+  Sparkles,
+  Target,
+  Rocket,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-const careerPillars = [
-  {
-    icon: GraduationCap,
-    title: "Internship Programs",
-    description:
-      "Structured internship programs designed to provide hands-on exposure to enterprise-grade AI, data, and cloud infrastructure projects.",
-    keyFocus: [
-      "Real production systems",
-      "Guided technical mentorship",
-      "Practical problem-solving",
-    ],
-    valueLine: "Learn by building systems that matter.",
-    cta: "Explore Internship Programs",
-  },
-  {
-    icon: Briefcase,
-    title: "Early Career Roles",
-    description:
-      "Opportunities for early-career professionals to grow within high-impact AI, data, and cloud engineering teams.",
-    keyFocus: [
-      "Strong technical foundations",
-      "Ownership and responsibility",
-      "Long-term growth paths",
-    ],
-    valueLine: "Grow into a trusted engineer, architect, or product leader.",
-    cta: "View Open Roles",
-  },
-  {
-    icon: Users,
-    title: "Mentorship Culture",
-    description:
-      "A mentorship-driven culture led by senior engineers and architects with deep enterprise and startup experience.",
-    keyFocus: [
-      "Continuous learning",
-      "Architectural thinking",
-      "Career guidance",
-    ],
-    valueLine:
-      "Learn directly from leaders who have built and scaled real systems.",
-    cta: null,
-  },
-];
+type JobCategory = "all" | "full-time" | "internship" | "fresher";
 
-const whyByteHubble = [
-  {
-    icon: Cpu,
-    title: "Enterprise AI & Cloud Platforms",
-    description:
-      "Work on enterprise AI, data, and cloud platforms used by leading organizations.",
-  },
-  {
-    icon: Shield,
-    title: "Regulated & High-Scale Environments",
-    description:
-      "Exposure to regulated and high-scale environments across industries.",
-  },
-  {
-    icon: BookOpen,
-    title: "Learn from Practitioners",
-    description:
-      "Learn from senior practitioners, not trainers — real builders with real experience.",
-  },
-  {
-    icon: Target,
-    title: "Long-Term Skill Depth",
-    description:
-      "Focus on long-term skill depth, not short-term hype or superficial learning.",
-  },
-  {
-    icon: Award,
-    title: "Career Advancement",
-    description:
-      "Clear paths for growth with mentorship and leadership opportunities.",
-  },
-  {
-    icon: Zap,
-    title: "Innovation Focus",
-    description:
-      "Work on cutting-edge technologies that shape the future of enterprise AI.",
-  },
-];
+interface JobPosition {
+  id: string;
+  title: string;
+  department: string;
+  type: "Full-time" | "Internship" | "Fresher";
+  location: string;
+  experience: string;
+  salary?: string;
+  description: string;
+  skills: string[];
+  posted: string;
+}
 
-const openPositions = [
+const jobPositions: JobPosition[] = [
+  // Full-time Experienced Roles
   {
+    id: "se-001",
     title: "Senior Software Engineer",
+    department: "Engineering",
     type: "Full-time",
-    location: "Remote / Hybrid",
-    description:
-      "Lead development of enterprise AI platforms and cloud infrastructure solutions.",
-    requirements: [
-      "5+ years of software engineering experience",
-      "Strong background in Python, JavaScript, or Go",
-      "Experience with cloud platforms (AWS, Azure, GCP)",
-      "Knowledge of AI/ML frameworks preferred",
-    ],
+    location: "Remote / Bangalore",
+    experience: "5+ years",
+    salary: "₹25-40 LPA",
+    description: "Lead development of enterprise AI platforms and cloud infrastructure solutions. Work with cutting-edge technologies to build scalable systems.",
+    skills: ["Python", "TypeScript", "AWS/GCP", "Kubernetes", "AI/ML"],
+    posted: "2 days ago",
   },
   {
-    title: "Data Scientist",
+    id: "ds-001",
+    title: "Lead Data Scientist",
+    department: "Data Science",
     type: "Full-time",
-    location: "Remote / Hybrid",
-    description:
-      "Build and deploy machine learning models for enterprise applications.",
-    requirements: [
-      "3+ years in data science or ML engineering",
-      "Proficiency in Python, R, and SQL",
-      "Experience with TensorFlow, PyTorch, or scikit-learn",
-      "Strong statistical analysis skills",
-    ],
+    location: "Remote / Mumbai",
+    experience: "6+ years",
+    salary: "₹30-45 LPA",
+    description: "Lead ML initiatives, build predictive models, and drive data-driven decision making across enterprise clients.",
+    skills: ["Python", "TensorFlow", "PyTorch", "SQL", "MLOps"],
+    posted: "1 week ago",
   },
   {
-    title: "Cloud Architect",
+    id: "ca-001",
+    title: "Cloud Solutions Architect",
+    department: "Cloud Infrastructure",
     type: "Full-time",
-    location: "Remote / Hybrid",
-    description:
-      "Design and implement scalable cloud infrastructure for AI workloads.",
-    requirements: [
-      "7+ years in cloud architecture",
-      "Expertise in AWS/Azure/GCP",
-      "Experience with Kubernetes and containerization",
-      "Security and compliance knowledge",
-    ],
+    location: "Remote / Hyderabad",
+    experience: "7+ years",
+    salary: "₹35-50 LPA",
+    description: "Design and implement enterprise-grade cloud architectures. Lead cloud transformation initiatives for Fortune 500 clients.",
+    skills: ["AWS", "Azure", "Terraform", "Docker", "Security"],
+    posted: "3 days ago",
   },
   {
-    title: "AI Research Engineer",
+    id: "pm-001",
+    title: "Product Manager - AI Platform",
+    department: "Product",
     type: "Full-time",
-    location: "Remote / Hybrid",
-    description:
-      "Research and develop novel AI algorithms for enterprise solutions.",
-    requirements: [
-      "PhD in AI/ML or related field preferred",
-      "Strong publication record",
-      "Experience with deep learning frameworks",
-      "Research experience in NLP, CV, or reinforcement learning",
-    ],
+    location: "Remote / Bangalore",
+    experience: "4+ years",
+    salary: "₹20-35 LPA",
+    description: "Drive product strategy for our AI platform suite. Work closely with engineering and design to deliver exceptional products.",
+    skills: ["Product Strategy", "AI/ML", "Agile", "Analytics", "UX"],
+    posted: "5 days ago",
+  },
+  // Fresher Roles
+  {
+    id: "sde-f-001",
+    title: "Software Development Engineer",
+    department: "Engineering",
+    type: "Fresher",
+    location: "Bangalore / Hybrid",
+    experience: "0-1 years",
+    salary: "₹6-10 LPA",
+    description: "Join our engineering team to build enterprise applications. Strong foundation in DSA and programming fundamentals required.",
+    skills: ["Java/Python", "DSA", "SQL", "REST APIs", "Git"],
+    posted: "1 day ago",
+  },
+  {
+    id: "da-f-001",
+    title: "Data Analyst",
+    department: "Data Science",
+    type: "Fresher",
+    location: "Mumbai / Hybrid",
+    experience: "0-1 years",
+    salary: "₹5-8 LPA",
+    description: "Analyze business data, create dashboards, and derive insights. Perfect for graduates with strong analytical skills.",
+    skills: ["SQL", "Python", "Excel", "Power BI/Tableau", "Statistics"],
+    posted: "3 days ago",
+  },
+  {
+    id: "ce-f-001",
+    title: "Cloud Engineer",
+    department: "Cloud Infrastructure",
+    type: "Fresher",
+    location: "Hyderabad / Hybrid",
+    experience: "0-1 years",
+    salary: "₹5-9 LPA",
+    description: "Work on cloud infrastructure projects. AWS/Azure certification preferred but not mandatory.",
+    skills: ["Linux", "AWS/Azure basics", "Networking", "Python", "CI/CD"],
+    posted: "1 week ago",
+  },
+  {
+    id: "qa-f-001",
+    title: "Quality Assurance Engineer",
+    department: "Engineering",
+    type: "Fresher",
+    location: "Bangalore / Hybrid",
+    experience: "0-1 years",
+    salary: "₹4-7 LPA",
+    description: "Ensure product quality through manual and automated testing. Great opportunity to learn enterprise QA practices.",
+    skills: ["Manual Testing", "Selenium basics", "SQL", "API Testing", "Agile"],
+    posted: "4 days ago",
+  },
+  // Internship Roles
+  {
+    id: "int-sde-001",
+    title: "Software Engineering Intern",
+    department: "Engineering",
+    type: "Internship",
+    location: "Bangalore / Remote",
+    experience: "Students (3rd/4th year)",
+    salary: "₹25-40K/month",
+    description: "6-month internship with hands-on experience in full-stack development. High conversion rate to full-time offers.",
+    skills: ["React/Node.js", "Python", "Git", "Problem Solving", "Communication"],
+    posted: "2 days ago",
+  },
+  {
+    id: "int-ds-001",
+    title: "Data Science Intern",
+    department: "Data Science",
+    type: "Internship",
+    location: "Remote",
+    experience: "Students (Final year / Masters)",
+    salary: "₹30-50K/month",
+    description: "Work on real ML projects with enterprise data. Mentorship from senior data scientists included.",
+    skills: ["Python", "ML basics", "Statistics", "Jupyter", "Pandas"],
+    posted: "5 days ago",
+  },
+  {
+    id: "int-cloud-001",
+    title: "Cloud DevOps Intern",
+    department: "Cloud Infrastructure",
+    type: "Internship",
+    location: "Hyderabad / Remote",
+    experience: "Students (3rd/4th year)",
+    salary: "₹20-35K/month",
+    description: "Learn enterprise DevOps practices. Work on CI/CD pipelines, infrastructure automation, and monitoring.",
+    skills: ["Linux", "Docker basics", "Git", "Scripting", "Cloud basics"],
+    posted: "1 week ago",
+  },
+  {
+    id: "int-ai-001",
+    title: "AI Research Intern",
+    department: "AI Research",
+    type: "Internship",
+    location: "Remote",
+    experience: "Masters/PhD students",
+    salary: "₹40-60K/month",
+    description: "Contribute to cutting-edge AI research. Publications and patents opportunity for exceptional work.",
+    skills: ["Deep Learning", "NLP/CV", "Research", "Python", "Paper Writing"],
+    posted: "3 days ago",
   },
 ];
 
-const employeeBenefits = [
-  {
-    icon: Heart,
-    title: "Health & Wellness",
-    description:
-      "Comprehensive health insurance, mental health support, and wellness programs.",
-  },
-  {
-    icon: DollarSign,
-    title: "Competitive Compensation",
-    description:
-      "Market-leading salaries, equity packages, and performance bonuses.",
-  },
-  {
-    icon: BookOpen,
-    title: "Learning & Development",
-    description:
-      "Annual learning budget, conference attendance, and professional development.",
-  },
-  {
-    icon: Clock,
-    title: "Work-Life Balance",
-    description:
-      "Flexible hours, remote work options, and generous PTO policy.",
-  },
-  {
-    icon: Globe,
-    title: "Global Opportunities",
-    description:
-      "International projects, travel opportunities, and diverse team collaboration.",
-  },
-  {
-    icon: Award,
-    title: "Recognition & Growth",
-    description:
-      "Regular performance reviews, career advancement paths, and achievement awards.",
-  },
+const departmentStats = [
+  { label: "Engineering", count: 45, icon: Code },
+  { label: "Data Science", count: 28, icon: Database },
+  { label: "Cloud Infrastructure", count: 22, icon: Cloud },
+  { label: "AI Research", count: 15, icon: Brain },
 ];
 
-const companyCulture = [
-  {
-    title: "Innovation First",
-    description:
-      "We encourage bold ideas and provide the resources to turn them into reality.",
-    values: [
-      "Creative problem-solving",
-      "Technical excellence",
-      "Continuous improvement",
-    ],
-  },
-  {
-    title: "Collaboration",
-    description:
-      "Cross-functional teams work together to deliver exceptional results.",
-    values: ["Open communication", "Team empowerment", "Knowledge sharing"],
-  },
-  {
-    title: "Impact Driven",
-    description:
-      "Every project contributes to meaningful change in enterprise technology.",
-    values: ["Purposeful work", "Measurable outcomes", "Industry leadership"],
-  },
-  {
-    title: "Inclusive Environment",
-    description:
-      "Diverse perspectives drive better solutions and foster innovation.",
-    values: ["Diversity & inclusion", "Respect & empathy", "Equal opportunity"],
-  },
+const benefits = [
+  { icon: Heart, title: "Health Insurance", desc: "Comprehensive coverage for you and family" },
+  { icon: DollarSign, title: "Competitive Pay", desc: "Above market compensation + equity" },
+  { icon: BookOpen, title: "Learning Budget", desc: "₹1L annual learning & development" },
+  { icon: Clock, title: "Flexible Hours", desc: "Work when you're most productive" },
+  { icon: Globe, title: "Remote First", desc: "Work from anywhere in India" },
+  { icon: Award, title: "Fast Growth", desc: "Clear promotion paths every 12-18 months" },
+];
+
+const hiringProcess = [
+  { step: 1, title: "Application Review", duration: "1-2 days", desc: "Resume screening by our talent team" },
+  { step: 2, title: "Technical Assessment", duration: "45-60 min", desc: "Online coding/case study based on role" },
+  { step: 3, title: "Technical Interview", duration: "1-2 rounds", desc: "Deep dive into your skills and projects" },
+  { step: 4, title: "Culture Fit", duration: "30 min", desc: "Meet the team and discuss values" },
+  { step: 5, title: "Offer", duration: "2-3 days", desc: "Competitive offer with full transparency" },
 ];
 
 const Careers = () => {
+  const [selectedCategory, setSelectedCategory] = useState<JobCategory>("all");
+
+  const filteredJobs = jobPositions.filter((job) => {
+    if (selectedCategory === "all") return true;
+    if (selectedCategory === "full-time") return job.type === "Full-time";
+    if (selectedCategory === "internship") return job.type === "Internship";
+    if (selectedCategory === "fresher") return job.type === "Fresher";
+    return true;
+  });
+
+  const getTypeColor = (type: string) => {
+    switch (type) {
+      case "Full-time": return "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
+      case "Internship": return "bg-blue-500/10 text-blue-400 border-blue-500/30";
+      case "Fresher": return "bg-purple-500/10 text-purple-400 border-purple-500/30";
+      default: return "bg-primary/10 text-primary border-primary/30";
+    }
+  };
+
   return (
     <>
       <Helmet>
-        <title>Careers at ByteHubble | Build Real-World AI Systems</title>
+        <title>Careers at ByteHubble | Jobs, Internships & Fresher Roles</title>
         <meta
           name="description"
-          content="Join ByteHubble to build real-world AI, data, and cloud systems. Internship programs, early career roles, and mentorship-driven growth for ambitious professionals."
+          content="Join ByteHubble - India's leading AI & Cloud company. Explore full-time roles, internships, and fresher opportunities in Engineering, Data Science, and Cloud."
         />
         <meta
           name="keywords"
-          content="AI Careers, Cloud Engineering Jobs, Data Engineering Careers, Tech Internships, Enterprise AI Jobs"
+          content="ByteHubble Careers, AI Jobs India, Cloud Engineering Jobs, Data Science Internship, Fresher Jobs, Tech Careers"
         />
-
         <meta property="og:title" content="Careers at ByteHubble" />
         <meta
           property="og:description"
-          content="Build real-world AI, data, and cloud systems — guided by experienced industry leaders."
+          content="Build your career with India's leading AI & Cloud company. Explore opportunities across engineering, data science, and cloud infrastructure."
         />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://bytehubble.ai/careers" />
-
         <link rel="canonical" href="https://bytehubble.ai/careers" />
       </Helmet>
 
       <div className="min-h-screen bg-background">
         <Header />
         <main className="pt-20">
-          <section className="bg-background relative overflow-hidden">
-            {/* Background */}
-            <div className="absolute inset-0 bg-dots opacity-20" />
-            <div className="absolute top-0 left-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px]" />
-            <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[150px]" />
-
+          {/* Hero Section */}
+          <section className="relative overflow-hidden border-b border-border/30">
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5" />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[150px]" />
+            
             <div className="section-container relative z-10 py-16 md:py-24">
-              {/* Hero Section */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="max-w-3xl mb-20">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                    <Layers
-                      className="w-6 h-6 text-primary"
-                      strokeWidth={1.5}
-                    />
-                  </div>
-                  <span className="text-sm text-muted-foreground font-medium uppercase tracking-wider">
-                    Join Our Team
-                  </span>
+                className="max-w-4xl"
+              >
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-6">
+                  <Rocket className="w-4 h-4" />
+                  We're Hiring!
                 </div>
-                <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
-                  Careers at <span className="text-gradient">ByteHubble</span>
+                
+                <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6">
+                  Build the Future of
+                  <span className="text-gradient block">Enterprise AI</span>
                 </h1>
-                <p className="text-muted-foreground text-lg md:text-xl leading-relaxed">
-                  Build real-world AI, data, and cloud systems — guided by
-                  experienced industry leaders.
+                
+                <p className="text-muted-foreground text-lg md:text-xl leading-relaxed mb-8 max-w-2xl">
+                  Join 100+ engineers, data scientists, and cloud architects building AI-powered solutions for Fortune 500 companies.
+                </p>
+
+                <div className="flex flex-wrap gap-4 mb-12">
+                  <Button variant="glow" size="lg" className="group" asChild>
+                    <a href="#open-positions">
+                      View Open Positions
+                      <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                    </a>
+                  </Button>
+                  <Button variant="outline" size="lg" asChild>
+                    <a href="mailto:careers@bytehubble.ai">
+                      Send Resume
+                    </a>
+                  </Button>
+                </div>
+
+                {/* Quick Stats */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {departmentStats.map((stat) => (
+                    <div key={stat.label} className="glass-card rounded-xl p-4 text-center">
+                      <stat.icon className="w-6 h-6 text-primary mx-auto mb-2" />
+                      <p className="text-2xl font-bold text-foreground">{stat.count}+</p>
+                      <p className="text-xs text-muted-foreground">{stat.label}</p>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </div>
+          </section>
+
+          {/* Open Positions */}
+          <section id="open-positions" className="py-16 md:py-24">
+            <div className="section-container">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-center mb-12"
+              >
+                <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+                  Open Positions
+                </h2>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  Find the perfect role that matches your skills and career goals.
                 </p>
               </motion.div>
 
-              {/* Career Pillars */}
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-24">
-                {careerPillars.map((pillar, index) => (
+              {/* Filter Tabs */}
+              <Tabs defaultValue="all" className="mb-8" onValueChange={(v) => setSelectedCategory(v as JobCategory)}>
+                <TabsList className="grid w-full max-w-lg mx-auto grid-cols-4 mb-8">
+                  <TabsTrigger value="all" className="text-sm">
+                    All ({jobPositions.length})
+                  </TabsTrigger>
+                  <TabsTrigger value="full-time" className="text-sm">
+                    Full-time ({jobPositions.filter(j => j.type === "Full-time").length})
+                  </TabsTrigger>
+                  <TabsTrigger value="fresher" className="text-sm">
+                    Fresher ({jobPositions.filter(j => j.type === "Fresher").length})
+                  </TabsTrigger>
+                  <TabsTrigger value="internship" className="text-sm">
+                    Internship ({jobPositions.filter(j => j.type === "Internship").length})
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value={selectedCategory} className="mt-0">
+                  <div className="grid gap-4">
+                    {filteredJobs.map((job, index) => (
+                      <motion.div
+                        key={job.id}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: index * 0.05 }}
+                      >
+                        <div className="glass-card rounded-xl p-6 hover:border-primary/40 transition-all duration-300 group">
+                          <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                            {/* Left: Job Info */}
+                            <div className="flex-1">
+                              <div className="flex flex-wrap items-center gap-3 mb-2">
+                                <h3 className="font-heading text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                                  {job.title}
+                                </h3>
+                                <span className={`px-2.5 py-0.5 text-xs font-medium rounded-full border ${getTypeColor(job.type)}`}>
+                                  {job.type}
+                                </span>
+                              </div>
+                              
+                              <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-3">
+                                <span className="flex items-center gap-1">
+                                  <Building2 size={14} />
+                                  {job.department}
+                                </span>
+                                <span className="flex items-center gap-1">
+                                  <MapPin size={14} />
+                                  {job.location}
+                                </span>
+                                <span className="flex items-center gap-1">
+                                  <Briefcase size={14} />
+                                  {job.experience}
+                                </span>
+                                {job.salary && (
+                                  <span className="flex items-center gap-1 text-primary font-medium">
+                                    <DollarSign size={14} />
+                                    {job.salary}
+                                  </span>
+                                )}
+                              </div>
+                              
+                              <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
+                                {job.description}
+                              </p>
+                              
+                              <div className="flex flex-wrap gap-2">
+                                {job.skills.map((skill) => (
+                                  <span
+                                    key={skill}
+                                    className="px-2 py-0.5 bg-secondary/50 text-secondary-foreground text-xs rounded-md"
+                                  >
+                                    {skill}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+
+                            {/* Right: CTA */}
+                            <div className="flex items-center gap-4 lg:flex-col lg:items-end">
+                              <span className="text-xs text-muted-foreground">{job.posted}</span>
+                              <Button variant="hero" size="sm" className="group/btn" asChild>
+                                <a href={`mailto:careers@bytehubble.ai?subject=Application for ${job.title} (${job.id})`}>
+                                  Apply Now
+                                  <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
+                                </a>
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                </TabsContent>
+              </Tabs>
+
+              {filteredJobs.length === 0 && (
+                <div className="text-center py-12">
+                  <p className="text-muted-foreground">No positions found in this category.</p>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Benefits */}
+          <section className="py-16 md:py-24 bg-card/50 border-y border-border/30">
+            <div className="section-container">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="text-center mb-12"
+              >
+                <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+                  Why Join ByteHubble?
+                </h2>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  We invest in our people with industry-leading benefits and growth opportunities.
+                </p>
+              </motion.div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {benefits.map((benefit, index) => (
                   <motion.div
-                    key={pillar.title}
-                    initial={{ opacity: 0, y: 30 }}
+                    key={benefit.title}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}>
-                    <div className="glass-card rounded-2xl p-8 h-full hover:border-primary/40 transition-all duration-300 flex flex-col">
-                      <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6">
-                        <pillar.icon
-                          className="w-7 h-7 text-primary"
-                          strokeWidth={1.5}
-                        />
+                    transition={{ delay: index * 0.05 }}
+                  >
+                    <div className="glass-card rounded-xl p-6 h-full hover:border-primary/40 transition-all">
+                      <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                        <benefit.icon className="w-6 h-6 text-primary" />
                       </div>
-
-                      <h3 className="font-heading text-xl md:text-2xl font-bold text-foreground mb-4">
-                        {pillar.title}
-                      </h3>
-
-                      <p className="text-muted-foreground leading-relaxed mb-6 text-sm flex-grow">
-                        {pillar.description}
-                      </p>
-
-                      <div className="mb-6">
-                        <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3 font-medium">
-                          Key Focus
-                        </p>
-                        <ul className="space-y-2">
-                          {pillar.keyFocus.map((focus) => (
-                            <li
-                              key={focus}
-                              className="flex items-center gap-2 text-sm text-foreground/80">
-                              <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-                              {focus}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <div className="pt-4 border-t border-border/50">
-                        <p className="text-sm text-primary font-medium italic mb-4">
-                          "{pillar.valueLine}"
-                        </p>
-                        {pillar.cta && (
-                          <Button
-                            variant="hero"
-                            size="sm"
-                            className="group w-full">
-                            {pillar.cta}
-                            <ArrowRight
-                              size={14}
-                              className="group-hover:translate-x-1 transition-transform"
-                            />
-                          </Button>
-                        )}
-                      </div>
+                      <h3 className="font-heading font-semibold text-foreground mb-2">{benefit.title}</h3>
+                      <p className="text-sm text-muted-foreground">{benefit.desc}</p>
                     </div>
                   </motion.div>
                 ))}
               </div>
+            </div>
+          </section>
 
-              {/* Why ByteHubble */}
+          {/* Hiring Process */}
+          <section className="py-16 md:py-24">
+            <div className="section-container">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-24">
-                <div className="text-center mb-12">
-                  <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    Why Build Your Career at ByteHubble
-                  </h2>
-                  <p className="text-muted-foreground max-w-2xl mx-auto">
-                    Join a team focused on building meaningful systems with
-                    lasting impact.
-                  </p>
-                </div>
+                className="text-center mb-12"
+              >
+                <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-4">
+                  Our Hiring Process
+                </h2>
+                <p className="text-muted-foreground max-w-2xl mx-auto">
+                  Transparent and efficient — we respect your time.
+                </p>
+              </motion.div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {whyByteHubble.map((item, index) => (
+              <div className="max-w-4xl mx-auto">
+                <div className="relative">
+                  {/* Timeline Line */}
+                  <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-border hidden md:block" />
+                  
+                  {hiringProcess.map((stage, index) => (
                     <motion.div
-                      key={item.title}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
+                      key={stage.step}
+                      initial={{ opacity: 0, x: -20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.05 }}>
-                      <div className="glass-card rounded-xl p-6 h-full hover:border-primary/40 transition-all duration-300">
-                        <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                          <item.icon
-                            className="w-5 h-5 text-primary"
-                            strokeWidth={1.5}
-                          />
+                      transition={{ delay: index * 0.1 }}
+                      className="relative flex gap-6 mb-8 last:mb-0"
+                    >
+                      {/* Step Number */}
+                      <div className="flex-shrink-0 w-12 h-12 rounded-full bg-primary/10 border-2 border-primary flex items-center justify-center z-10">
+                        <span className="font-bold text-primary">{stage.step}</span>
+                      </div>
+                      
+                      {/* Content */}
+                      <div className="glass-card rounded-xl p-6 flex-1">
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+                          <h3 className="font-heading font-semibold text-foreground">{stage.title}</h3>
+                          <span className="text-xs text-primary font-medium bg-primary/10 px-2 py-1 rounded-full w-fit">
+                            {stage.duration}
+                          </span>
                         </div>
-                        <h4 className="font-heading font-semibold text-foreground mb-2 text-sm">
-                          {item.title}
-                        </h4>
-                        <p className="text-muted-foreground text-xs leading-relaxed">
-                          {item.description}
-                        </p>
+                        <p className="text-sm text-muted-foreground">{stage.desc}</p>
                       </div>
                     </motion.div>
                   ))}
                 </div>
-              </motion.div>
+              </div>
+            </div>
+          </section>
 
-              {/* Open Positions */}
+          {/* CTA Section */}
+          <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-transparent to-accent/5">
+            <div className="section-container">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="mb-24">
-                <div className="text-center mb-12">
-                  <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    Open Positions
-                  </h2>
-                  <p className="text-muted-foreground max-w-2xl mx-auto">
-                    Join our team of innovators building the future of
-                    enterprise AI.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {openPositions.map((position, index) => (
-                    <motion.div
-                      key={position.title}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.05 }}>
-                      <div className="glass-card rounded-2xl p-8 h-full hover:border-primary/40 transition-all duration-300">
-                        <div className="flex items-start justify-between mb-4">
-                          <div>
-                            <h3 className="font-heading text-xl font-bold text-foreground mb-2">
-                              {position.title}
-                            </h3>
-                            <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                              <span className="flex items-center gap-1">
-                                <Briefcase size={14} />
-                                {position.type}
-                              </span>
-                              <span className="flex items-center gap-1">
-                                <Globe size={14} />
-                                {position.location}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-
-                        <p className="text-muted-foreground mb-6 leading-relaxed">
-                          {position.description}
-                        </p>
-
-                        <div className="mb-6">
-                          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3 font-medium">
-                            Requirements
-                          </p>
-                          <ul className="space-y-2">
-                            {position.requirements.map((req) => (
-                              <li
-                                key={req}
-                                className="flex items-start gap-2 text-sm text-foreground/80">
-                                <CheckCircle
-                                  size={14}
-                                  className="text-primary mt-0.5 flex-shrink-0"
-                                />
-                                {req}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <Button
-                          variant="hero"
-                          size="sm"
-                          className="w-full group">
-                          Apply Now
-                          <ArrowRight
-                            size={14}
-                            className="group-hover:translate-x-1 transition-transform"
-                          />
-                        </Button>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Employee Benefits */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mb-24">
-                <div className="text-center mb-12">
-                  <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    Employee Benefits
-                  </h2>
-                  <p className="text-muted-foreground max-w-2xl mx-auto">
-                    We invest in our team's well-being and professional growth.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {employeeBenefits.map((benefit, index) => (
-                    <motion.div
-                      key={benefit.title}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.05 }}>
-                      <div className="glass-card rounded-xl p-6 h-full hover:border-primary/40 transition-all duration-300">
-                        <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                          <benefit.icon
-                            className="w-6 h-6 text-primary"
-                            strokeWidth={1.5}
-                          />
-                        </div>
-                        <h4 className="font-heading font-semibold text-foreground mb-2">
-                          {benefit.title}
-                        </h4>
-                        <p className="text-muted-foreground text-sm leading-relaxed">
-                          {benefit.description}
-                        </p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Company Culture */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="mb-24">
-                <div className="text-center mb-12">
-                  <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    Our Culture
-                  </h2>
-                  <p className="text-muted-foreground max-w-2xl mx-auto">
-                    The values that drive our work and shape our community.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {companyCulture.map((culture, index) => (
-                    <motion.div
-                      key={culture.title}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.05 }}>
-                      <div className="glass-card rounded-2xl p-8 h-full hover:border-primary/40 transition-all duration-300">
-                        <h3 className="font-heading text-xl font-bold text-foreground mb-4">
-                          {culture.title}
-                        </h3>
-                        <p className="text-muted-foreground mb-6 leading-relaxed">
-                          {culture.description}
-                        </p>
-                        <div>
-                          <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3 font-medium">
-                            Core Values
-                          </p>
-                          <div className="flex flex-wrap gap-2">
-                            {culture.values.map((value) => (
-                              <span
-                                key={value}
-                                className="px-3 py-1 bg-primary/10 text-primary text-xs rounded-full font-medium">
-                                {value}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Closing CTA */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="text-center">
+                className="text-center"
+              >
                 <div className="glass-card rounded-2xl p-12 md:p-16 max-w-3xl mx-auto">
-                  <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center mb-6 mx-auto">
-                    <TrendingUp
-                      className="w-8 h-8 text-primary"
-                      strokeWidth={1.5}
-                    />
-                  </div>
+                  <Sparkles className="w-12 h-12 text-primary mx-auto mb-6" />
                   <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    Build the Future with ByteHubble
+                    Don't See the Right Role?
                   </h2>
                   <p className="text-muted-foreground mb-8 max-w-xl mx-auto">
-                    Join a team of practitioners building enterprise-grade AI,
-                    data, and cloud systems.
+                    We're always looking for exceptional talent. Send us your resume and we'll reach out when we have a matching opportunity.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Button variant="glow" size="lg" asChild>
                       <a href="mailto:careers@bytehubble.ai">
-                        Apply Now
+                        Send Your Resume
                         <ArrowRight size={16} />
                       </a>
                     </Button>
                     <Button variant="outline" size="lg" asChild>
-                      <a href="mailto:support@bytehubble.ai">Contact Us</a>
+                      <a href="mailto:support@bytehubble.ai">Contact HR</a>
                     </Button>
                   </div>
                 </div>
