@@ -70,6 +70,8 @@ export const CourseRegistrationModal = ({
   courseName = "Enterprise Generative AI Engineering",
 }: CourseRegistrationModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [registrationId, setRegistrationId] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const { toast } = useToast();
 
   const {
@@ -95,6 +97,7 @@ export const CourseRegistrationModal = ({
 
   const onSubmit = async (data: RegistrationFormData) => {
     setIsSubmitting(true);
+    setSubmitError(null);
 
     try {
       // Trim all values before submission
@@ -109,21 +112,24 @@ export const CourseRegistrationModal = ({
       // Create registration in Firestore
       const docId = await createRegistration(trimmedData);
 
+      // Store document ID in state
+      setRegistrationId(docId);
+
       toast({
         title: "Registration Successful",
-        description: `Your registration ID: ${docId}. Proceed to payment.`,
+        description: "Your registration has been saved.",
       });
 
-      // Reset form after successful submission
+      // Reset form and close modal
       reset();
+      onOpenChange(false);
       
       // Payment integration will be triggered here in the next phase
     } catch (error) {
-      toast({
-        title: "Registration Failed",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      });
+      const errorMessage = error instanceof Error 
+        ? error.message 
+        : "Something went wrong. Please try again.";
+      setSubmitError(errorMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -132,6 +138,8 @@ export const CourseRegistrationModal = ({
   const handleClose = () => {
     if (!isSubmitting) {
       reset();
+      setSubmitError(null);
+      setRegistrationId(null);
       onOpenChange(false);
     }
   };
@@ -277,6 +285,13 @@ export const CourseRegistrationModal = ({
                 <p className="text-xs text-destructive">{errors.designation.message}</p>
               )}
             </div>
+
+            {/* Inline Error Message */}
+            {submitError && (
+              <div className="p-3 rounded-lg bg-destructive/10 border border-destructive/20">
+                <p className="text-sm text-destructive">{submitError}</p>
+              </div>
+            )}
 
             {/* Submit Button */}
             <div className="pt-2">
