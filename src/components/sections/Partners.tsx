@@ -1,13 +1,16 @@
 import { motion } from "framer-motion";
 import { Building2 } from "lucide-react";
 
+// Replace these placeholder paths with your actual logo imports
+// Example: import infospokeLogo from "@/assets/partners/infospoke.png";
+
 const partners = [
-  { name: "InfoSpoke", tagline: "Digital Transformation" },
-  { name: "OpenSourceDB", tagline: "Database Solutions" },
-  { name: "Lowtouch.ai", tagline: "AI Automation" },
-  { name: "CloudControl", tagline: "Cloud Management" },
-  { name: "ChatBucket", tagline: "AI Communication" },
-  { name: "Paycio", tagline: "Crypto Payments" },
+  { name: "InfoSpoke", tagline: "Digital Transformation", logo: "" },
+  { name: "OpenSourceDB", tagline: "Database Solutions", logo: "" },
+  { name: "Lowtouch.ai", tagline: "AI Automation", logo: "" },
+  { name: "CloudControl", tagline: "Cloud Management", logo: "" },
+  { name: "ChatBucket", tagline: "AI Communication", logo: "" },
+  { name: "Paycio", tagline: "Crypto Payments", logo: "" },
 ];
 
 // Duplicate for seamless loop
@@ -71,12 +74,20 @@ export const Partners = () => {
                 >
                   <div className="px-8 py-5 rounded-xl border border-border/30 bg-background/50 backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 min-w-[180px] md:min-w-[200px]">
                     <div className="flex flex-col items-center text-center gap-2">
-                      {/* Partner Initial Badge */}
-                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center mb-1 group-hover:from-primary/30 group-hover:to-accent/20 transition-all">
-                        <span className="font-heading font-bold text-lg text-primary">
-                          {partner.name.charAt(0)}
-                        </span>
-                      </div>
+                      {/* Partner Logo - Replace with actual logos */}
+                      {partner.logo ? (
+                        <img 
+                          src={partner.logo} 
+                          alt={`${partner.name} logo`}
+                          className="w-12 h-12 object-contain"
+                        />
+                      ) : (
+                        <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center group-hover:from-primary/30 group-hover:to-accent/20 transition-all">
+                          <span className="font-heading font-bold text-lg text-primary">
+                            {partner.name.charAt(0)}
+                          </span>
+                        </div>
+                      )}
                       <span className="font-heading font-semibold text-base md:text-lg text-foreground group-hover:text-primary transition-colors">
                         {partner.name}
                       </span>
@@ -103,11 +114,19 @@ export const Partners = () => {
               className="group"
             >
               <div className="p-4 rounded-xl border border-border/30 bg-background/50 hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 text-center">
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center mx-auto mb-2">
-                  <span className="font-heading font-bold text-sm text-primary">
-                    {partner.name.charAt(0)}
-                  </span>
-                </div>
+                {partner.logo ? (
+                  <img 
+                    src={partner.logo} 
+                    alt={`${partner.name} logo`}
+                    className="w-10 h-10 object-contain mx-auto mb-2"
+                  />
+                ) : (
+                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-primary/20 to-accent/10 flex items-center justify-center mx-auto mb-2">
+                    <span className="font-heading font-bold text-sm text-primary">
+                      {partner.name.charAt(0)}
+                    </span>
+                  </div>
+                )}
                 <span className="font-heading font-medium text-sm text-foreground group-hover:text-primary transition-colors block">
                   {partner.name}
                 </span>
