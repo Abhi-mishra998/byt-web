@@ -30,7 +30,6 @@ export const PaymentModal = ({
     setIsProcessing(true);
     // Razorpay integration will be added here
     console.log("Payment initiated for registration:", registrationId);
-    // Simulating a brief delay for demo purposes
     setTimeout(() => {
       setIsProcessing(false);
     }, 1000);
@@ -43,12 +42,11 @@ export const PaymentModal = ({
   };
 
   return (
-    <Dialog open={open} onOpenChange={() => {}}>
+    <Dialog open={open} onOpenChange={handleClose}>
       <DialogContent
-        className="sm:max-w-[440px] p-0 bg-background/95 backdrop-blur-2xl border-border/50 overflow-hidden"
-        onPointerDownOutside={(e) => e.preventDefault()}
-        onEscapeKeyDown={(e) => e.preventDefault()}
-        onInteractOutside={(e) => e.preventDefault()}
+        className="sm:max-w-[440px] p-0 bg-background/95 backdrop-blur-xl border-border/50 overflow-hidden"
+        onPointerDownOutside={(e) => isProcessing && e.preventDefault()}
+        onEscapeKeyDown={(e) => isProcessing && e.preventDefault()}
       >
         {/* Close Button */}
         <button
@@ -60,7 +58,7 @@ export const PaymentModal = ({
           <X className="h-5 w-5" />
         </button>
 
-        {/* Header with gradient accent */}
+        {/* Header */}
         <div className="relative">
           <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent" />
           <div className="relative p-6 sm:p-8 pb-4">
