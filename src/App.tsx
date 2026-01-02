@@ -28,6 +28,10 @@ const App = () => (
             <Route path="/training" element={<Training />} />
             <Route path="/training/corporate" element={<CorporateTraining />} />
             <Route
+              path="/training/corporate/enterprise-generative-ai"
+              element={<EnterpriseGenerativeAI />}
+            />
+            <Route
               path="/training/institutional"
               element={<InstitutionalPrograms />}
             />

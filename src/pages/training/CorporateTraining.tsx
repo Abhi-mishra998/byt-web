@@ -20,8 +20,12 @@ import {
   TrendingUp,
   Code,
   Quote,
+  Rocket,
+  Brain,
+  ArrowRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 import heroImage from "@/assets/training/corporate-hero.png";
 import testimonial1 from "@/assets/training/corporate-testimonial-1.png";
@@ -338,8 +342,100 @@ const CorporateTraining = () => {
             </div>
           </section>
 
+          {/* Featured Course */}
+          <section className="bg-background relative overflow-hidden py-16 md:py-20">
+            <motion.div
+              animate={{ opacity: [0.1, 0.2, 0.1] }}
+              transition={{ duration: 6, repeat: Infinity }}
+              className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10"
+            />
+
+            <div className="section-container relative z-10">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="mb-8">
+                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-4">
+                  <Rocket className="w-4 h-4" />
+                  Featured Program
+                </div>
+              </motion.div>
+
+              <Link to="/training/corporate/enterprise-generative-ai">
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  whileHover={{ y: -6, scale: 1.01 }}
+                  className="glass-card rounded-3xl p-8 md:p-10 border-2 border-primary/30 hover:border-primary/60 transition-all duration-300 cursor-pointer group overflow-hidden relative">
+                  {/* Glow effect */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+
+                  <div className="relative z-10 grid lg:grid-cols-3 gap-8 items-center">
+                    <div className="lg:col-span-2">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                          <Brain className="w-7 h-7 text-primary-foreground" />
+                        </div>
+                        <div>
+                          <span className="text-xs text-primary font-medium bg-primary/10 px-2 py-1 rounded-full">
+                            Flagship Course
+                          </span>
+                          <h3 className="font-heading font-bold text-foreground text-2xl md:text-3xl mt-1">
+                            Enterprise Generative AI Engineering
+                          </h3>
+                        </div>
+                      </div>
+
+                      <p className="text-muted-foreground text-lg mb-6">
+                        From LLM foundations to production-grade RAG, Agents,
+                        and enterprise AI systems. Build scalable, secure, and
+                        reliable AI applications.
+                      </p>
+
+                      <div className="flex flex-wrap gap-3">
+                        {[
+                          "LLM Foundations",
+                          "RAG Systems",
+                          "AI Agents",
+                          "Multi-Agent Workflows",
+                          "Production Deployment",
+                        ].map((tag) => (
+                          <span
+                            key={tag}
+                            className="px-3 py-1 rounded-full bg-secondary/50 text-secondary-foreground text-sm">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col items-start lg:items-end gap-4">
+                      <div className="flex items-center gap-6 text-sm text-muted-foreground">
+                        <div className="flex items-center gap-2">
+                          <Clock className="w-4 h-4 text-primary" />
+                          <span>80+ Hours</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Target className="w-4 h-4 text-primary" />
+                          <span>10 Modules</span>
+                        </div>
+                      </div>
+
+                      <Button size="lg" variant="hero" className="group/btn">
+                        View Course Details
+                        <ArrowRight className="w-4 h-4 ml-2 group-hover/btn:translate-x-1 transition-transform" />
+                      </Button>
+                    </div>
+                  </div>
+                </motion.div>
+              </Link>
+            </div>
+          </section>
+
           {/* Course Categories */}
-          <section className="bg-background relative overflow-hidden py-20 md:py-28">
+          <section className="bg-card relative overflow-hidden py-20 md:py-28">
             <div className="absolute inset-0 bg-dots opacity-20" />
             <motion.div
               animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.1, 0.05] }}

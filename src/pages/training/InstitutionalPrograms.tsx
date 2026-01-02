@@ -11,7 +11,7 @@ import testimonial1 from "@/assets/training/institutional-testimonial-1.png";
 import testimonial2 from "@/assets/training/institutional-testimonial-2.png";
 
 const programStats = [
-  { icon: Building, value: "50+", label: "Partner Institutions" },
+  { icon: Building, value: "6+", label: "Partner Institutions" },
   { icon: Users, value: "10,000+", label: "Students Trained" },
   { icon: Award, value: "200+", label: "Faculty Certified" },
   { icon: BookOpen, value: "35+", label: "Course Modules" },
