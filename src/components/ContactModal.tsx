@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Mail, Phone, MapPin, Send, Sparkles, Zap, Bot, Database, Cloud, Shield, Users, Briefcase } from "lucide-react";
+import { Mail, Phone, MapPin, Send, Sparkles, Loader2, Bot, Database, Cloud, Shield, Users, Briefcase } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface ContactModalProps {
@@ -69,35 +69,18 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto p-0 bg-background/95 backdrop-blur-2xl border-primary/20">
-        {/* Animated Background Effects */}
+      <DialogContent className="sm:max-w-[700px] max-h-[90vh] overflow-y-auto p-0 bg-background/95 backdrop-blur-xl border-border/50">
+        {/* Subtle Background */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div 
-            animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.3, 0.2] }}
-            transition={{ duration: 5, repeat: Infinity }}
-            className="absolute -top-24 -right-24 w-48 h-48 bg-primary/20 rounded-full blur-3xl" 
-          />
-          <motion.div 
-            animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.3, 0.2] }}
-            transition={{ duration: 6, repeat: Infinity }}
-            className="absolute -bottom-24 -left-24 w-48 h-48 bg-neon-purple/20 rounded-full blur-3xl" 
-          />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,hsl(var(--primary)/0.05)_0%,transparent_70%)]" />
+          <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl" />
+          <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-accent/10 rounded-full blur-3xl" />
         </div>
-
-        {/* Grid Pattern Overlay */}
-        <div className="absolute inset-0 bg-grid opacity-30 pointer-events-none" />
 
         <div className="relative z-10 p-6 sm:p-8">
           <DialogHeader className="text-center mb-6">
-            <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ type: "spring", duration: 0.8 }}
-              className="mx-auto mb-4 w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-neon-purple flex items-center justify-center shadow-lg shadow-primary/30"
-            >
+            <div className="mx-auto mb-4 w-16 h-16 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center shadow-lg shadow-primary/30">
               <Sparkles className="w-8 h-8 text-primary-foreground" />
-            </motion.div>
+            </div>
             <DialogTitle className="text-2xl sm:text-3xl font-heading font-bold">
               <span className="text-gradient">Schedule a Consultation</span>
             </DialogTitle>
@@ -163,12 +146,7 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               </motion.div>
 
               {/* Service Preview */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.4 }}
-                className="hidden md:block glass-card p-4 rounded-xl"
-              >
+              <div className="hidden md:block glass-card p-4 rounded-xl">
                 <p className="text-xs text-muted-foreground mb-3">Our Services</p>
                 <div className="flex flex-wrap gap-2">
                   {serviceOptions.slice(0, 4).map((service) => (
@@ -177,25 +155,7 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                     </span>
                   ))}
                 </div>
-              </motion.div>
-
-              {/* Decorative Element */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 }}
-                className="hidden md:flex items-center justify-center pt-2"
-              >
-                <div className="relative">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  >
-                    <Zap className="w-12 h-12 text-primary/30" />
-                  </motion.div>
-                  <div className="absolute inset-0 bg-primary/10 rounded-full blur-xl" />
-                </div>
-              </motion.div>
+              </div>
             </div>
 
             {/* Contact Form */}
@@ -302,18 +262,17 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               <Button
                 type="submit"
                 variant="glow"
-                className="w-full group"
+                className="w-full"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? (
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                    className="w-5 h-5 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full"
-                  />
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Sending...
+                  </>
                 ) : (
                   <>
-                    <Send className="w-4 h-4 mr-2 group-hover:translate-x-1 transition-transform" />
+                    <Send className="w-4 h-4 mr-2" />
                     Request Consultation
                   </>
                 )}

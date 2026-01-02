@@ -72,7 +72,6 @@ export const CourseRegistrationModal = ({
   courseName = "Enterprise Generative AI Engineering",
 }: CourseRegistrationModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [registrationId, setRegistrationId] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const { toast } = useToast();
 
@@ -114,9 +113,6 @@ export const CourseRegistrationModal = ({
       // Create registration in Firestore
       const docId = await createRegistration(trimmedData);
 
-      // Store document ID in state
-      setRegistrationId(docId);
-
       toast({
         title: "Registration Successful",
         description: "Your registration has been saved.",
@@ -144,7 +140,6 @@ export const CourseRegistrationModal = ({
     if (!isSubmitting) {
       reset();
       setSubmitError(null);
-      setRegistrationId(null);
       onOpenChange(false);
     }
   };

@@ -270,18 +270,10 @@ const EnterpriseGenerativeAI = () => {
         <main className="pt-20">
           {/* Hero Section */}
           <section className="relative overflow-hidden py-20 md:py-32">
-            {/* Background Effects */}
+            {/* Background Effects - Static for performance */}
             <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/5" />
-            <motion.div
-              animate={{ opacity: [0.3, 0.5, 0.3], scale: [1, 1.1, 1] }}
-              transition={{ duration: 6, repeat: Infinity }}
-              className="absolute top-20 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]"
-            />
-            <motion.div
-              animate={{ opacity: [0.2, 0.4, 0.2] }}
-              transition={{ duration: 8, repeat: Infinity, delay: 2 }}
-              className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[120px]"
-            />
+            <div className="absolute top-20 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px] opacity-40" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/10 rounded-full blur-[120px] opacity-30" />
             <div className="absolute inset-0 bg-grid opacity-10" />
 
             <div className="section-container relative z-10">
@@ -438,21 +430,12 @@ const EnterpriseGenerativeAI = () => {
                 ))}
               </div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                className="flex items-center justify-center gap-2 mt-8 text-muted-foreground text-sm"></motion.div>
             </div>
           </section>
 
           {/* Outcomes Section */}
           <section className="bg-background relative overflow-hidden py-20">
-            <motion.div
-              animate={{ opacity: [0.05, 0.1, 0.05] }}
-              transition={{ duration: 6, repeat: Infinity }}
-              className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[150px]"
-            />
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/10 rounded-full blur-[150px] opacity-10" />
 
             <div className="section-container relative z-10">
               <motion.div
@@ -808,11 +791,7 @@ const EnterpriseGenerativeAI = () => {
           <section
             id="register"
             className="bg-background relative overflow-hidden py-20 scroll-mt-24">
-            <motion.div
-              animate={{ opacity: [0.1, 0.2, 0.1] }}
-              transition={{ duration: 6, repeat: Infinity }}
-              className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10"
-            />
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 opacity-15" />
 
             <div className="section-container relative z-10">
               <motion.div
