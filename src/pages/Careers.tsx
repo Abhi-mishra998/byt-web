@@ -5,8 +5,6 @@ import { Footer } from "@/components/layout/Footer";
 import { useState } from "react";
 import {
   Briefcase,
-  GraduationCap,
-  Users,
   ArrowRight,
   MapPin,
   Clock,
@@ -15,19 +13,17 @@ import {
   Database,
   Cloud,
   Brain,
-  TrendingUp,
   Heart,
   Award,
   DollarSign,
   Globe,
-  CheckCircle,
   Sparkles,
-  Target,
   Rocket,
   BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { JobApplicationModal } from "@/components/JobApplicationModal";
 
 type JobCategory = "all" | "full-time" | "internship" | "fresher";
 
@@ -220,6 +216,13 @@ const hiringProcess = [
 
 const Careers = () => {
   const [selectedCategory, setSelectedCategory] = useState<JobCategory>("all");
+  const [isApplicationModalOpen, setIsApplicationModalOpen] = useState(false);
+  const [selectedJob, setSelectedJob] = useState<{ title?: string; id?: string }>({});
+
+  const handleApplyClick = (jobTitle?: string, jobId?: string) => {
+    setSelectedJob({ title: jobTitle, id: jobId });
+    setIsApplicationModalOpen(true);
+  };
 
   const filteredJobs = jobPositions.filter((job) => {
     if (selectedCategory === "all") return true;
@@ -288,16 +291,23 @@ const Careers = () => {
                 </p>
 
                 <div className="flex flex-wrap gap-4 mb-12">
-                  <Button variant="glow" size="lg" className="group" asChild>
-                    <a href="#open-positions">
-                      View Open Positions
-                      <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                    </a>
+                  <Button 
+                    variant="glow" 
+                    size="lg" 
+                    className="group"
+                    onClick={() => {
+                      document.getElementById('open-positions')?.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                  >
+                    View Open Positions
+                    <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
                   </Button>
-                  <Button variant="outline" size="lg" asChild>
-                    <a href="mailto:careers@bytehubble.ai">
-                      Send Resume
-                    </a>
+                  <Button 
+                    variant="outline" 
+                    size="lg"
+                    onClick={() => handleApplyClick()}
+                  >
+                    Send Resume
                   </Button>
                 </div>
 
@@ -412,11 +422,14 @@ const Careers = () => {
                             {/* Right: CTA */}
                             <div className="flex items-center gap-4 lg:flex-col lg:items-end">
                               <span className="text-xs text-muted-foreground">{job.posted}</span>
-                              <Button variant="hero" size="sm" className="group/btn" asChild>
-                                <a href={`mailto:careers@bytehubble.ai?subject=Application for ${job.title} (${job.id})`}>
-                                  Apply Now
-                                  <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
-                                </a>
+                              <Button 
+                                variant="hero" 
+                                size="sm" 
+                                className="group/btn"
+                                onClick={() => handleApplyClick(job.title, job.id)}
+                              >
+                                Apply Now
+                                <ArrowRight size={14} className="group-hover/btn:translate-x-1 transition-transform" />
                               </Button>
                             </div>
                           </div>
@@ -545,14 +558,20 @@ const Careers = () => {
                     We're always looking for exceptional talent. Send us your resume and we'll reach out when we have a matching opportunity.
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <Button variant="glow" size="lg" asChild>
-                      <a href="mailto:careers@bytehubble.ai">
-                        Send Your Resume
-                        <ArrowRight size={16} />
-                      </a>
+                    <Button 
+                      variant="glow" 
+                      size="lg"
+                      onClick={() => handleApplyClick()}
+                    >
+                      Send Your Resume
+                      <ArrowRight size={16} />
                     </Button>
-                    <Button variant="outline" size="lg" asChild>
-                      <a href="mailto:support@bytehubble.ai">Contact HR</a>
+                    <Button 
+                      variant="outline" 
+                      size="lg"
+                      onClick={() => handleApplyClick()}
+                    >
+                      Contact HR
                     </Button>
                   </div>
                 </div>
@@ -562,6 +581,14 @@ const Careers = () => {
         </main>
         <Footer />
       </div>
+
+      {/* Application Modal */}
+      <JobApplicationModal
+        isOpen={isApplicationModalOpen}
+        onClose={() => setIsApplicationModalOpen(false)}
+        jobTitle={selectedJob.title}
+        jobId={selectedJob.id}
+      />
     </>
   );
 };
