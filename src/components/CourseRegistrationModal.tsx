@@ -20,6 +20,7 @@ import { createRegistration } from "@/services/registrationService";
 interface CourseRegistrationModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  onPaymentOpen?: (registrationId: string) => void;
   courseName?: string;
 }
 
@@ -67,6 +68,7 @@ type RegistrationFormData = z.infer<typeof registrationSchema>;
 export const CourseRegistrationModal = ({
   open,
   onOpenChange,
+  onPaymentOpen,
   courseName = "Enterprise Generative AI Engineering",
 }: CourseRegistrationModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -124,7 +126,10 @@ export const CourseRegistrationModal = ({
       reset();
       onOpenChange(false);
       
-      // Payment integration will be triggered here in the next phase
+      // Open payment modal
+      if (onPaymentOpen) {
+        onPaymentOpen(docId);
+      }
     } catch (error) {
       const errorMessage = error instanceof Error 
         ? error.message 

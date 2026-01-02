@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { CourseRegistrationModal } from "@/components/CourseRegistrationModal";
+import { PaymentModal } from "@/components/PaymentModal";
 import {
   Brain,
   Code2,
@@ -238,6 +239,13 @@ const technologies = [
 const EnterpriseGenerativeAI = () => {
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
   const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
+  const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [currentRegistrationId, setCurrentRegistrationId] = useState<string | null>(null);
+
+  const handlePaymentOpen = (registrationId: string) => {
+    setCurrentRegistrationId(registrationId);
+    setIsPaymentModalOpen(true);
+  };
 
   return (
     <>
@@ -863,7 +871,17 @@ const EnterpriseGenerativeAI = () => {
       <CourseRegistrationModal
         open={isRegistrationModalOpen}
         onOpenChange={setIsRegistrationModalOpen}
+        onPaymentOpen={handlePaymentOpen}
         courseName="Enterprise Generative AI Engineering"
+      />
+
+      {/* Payment Modal */}
+      <PaymentModal
+        open={isPaymentModalOpen}
+        onOpenChange={setIsPaymentModalOpen}
+        registrationId={currentRegistrationId || ""}
+        courseName="Enterprise Generative AI"
+        price={40000}
       />
     </>
   );
