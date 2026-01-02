@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
+import { CourseRegistrationModal } from "@/components/CourseRegistrationModal";
 import {
   Brain,
   Code2,
@@ -236,6 +237,7 @@ const technologies = [
 
 const EnterpriseGenerativeAI = () => {
   const [expandedModule, setExpandedModule] = useState<number | null>(null);
+  const [isRegistrationModalOpen, setIsRegistrationModalOpen] = useState(false);
 
   return (
     <>
@@ -350,11 +352,13 @@ const EnterpriseGenerativeAI = () => {
                       View Curriculum
                     </a>
                   </Button>
-                  <Button size="xl" variant="glow" asChild>
-                    <a href="#register">
-                      <Rocket className="w-5 h-5 mr-2" />
-                      Register Now
-                    </a>
+                  <Button
+                    size="xl"
+                    variant="glow"
+                    onClick={() => setIsRegistrationModalOpen(true)}
+                  >
+                    <Rocket className="w-5 h-5 mr-2" />
+                    Register Now
                   </Button>
                 </motion.div>
 
@@ -836,7 +840,11 @@ const EnterpriseGenerativeAI = () => {
                 </div>
 
                 <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <Button size="xl" variant="hero">
+                  <Button
+                    size="xl"
+                    variant="hero"
+                    onClick={() => setIsRegistrationModalOpen(true)}
+                  >
                     <UserCheck className="w-5 h-5 mr-2" />
                     Enroll Now
                   </Button>
@@ -850,6 +858,13 @@ const EnterpriseGenerativeAI = () => {
         </main>
         <Footer />
       </div>
+
+      {/* Registration Modal */}
+      <CourseRegistrationModal
+        open={isRegistrationModalOpen}
+        onOpenChange={setIsRegistrationModalOpen}
+        courseName="Enterprise Generative AI Engineering"
+      />
     </>
   );
 };
