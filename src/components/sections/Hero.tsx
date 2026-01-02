@@ -243,7 +243,7 @@ export const Hero = () => {
                   transition={{ duration: 2, repeat: Infinity }}
                   className="w-2 h-2 rounded-full bg-green-500"
                 />
-                <span className="text-sm text-foreground/90 font-medium">Trusted by 50+ Enterprises</span>
+                <span className="text-sm text-foreground/90 font-medium">Trusted by 6+ Enterprises</span>
               </motion.div>
             </motion.div>
 

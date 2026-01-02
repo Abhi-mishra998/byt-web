@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { TrustStrip } from "@/components/sections/TrustStrip";
+import { Partners } from "@/components/sections/Partners";
 import { EnterpriseDashboard } from "@/components/sections/EnterpriseDashboard";
 import { EnterpriseMetrics } from "@/components/sections/EnterpriseMetrics";
 import { Solutions } from "@/components/sections/Solutions";
@@ -64,6 +65,7 @@ const Index = () => {
         <main>
           <Hero />
           <TrustStrip />
+          <Partners />
           <Testimonials />
           <EnterpriseDashboard />
           <EnterpriseMetrics />
