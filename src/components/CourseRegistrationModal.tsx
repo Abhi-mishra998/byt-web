@@ -14,6 +14,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { X, GraduationCap, Loader2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { createRegistration } from "@/services/registrationService";
 
 interface CourseRegistrationModalProps {
   open: boolean;
@@ -68,6 +70,7 @@ export const CourseRegistrationModal = ({
   courseName = "Enterprise Generative AI Engineering",
 }: CourseRegistrationModalProps) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const { toast } = useToast();
 
   const {
     register,
@@ -93,23 +96,37 @@ export const CourseRegistrationModal = ({
   const onSubmit = async (data: RegistrationFormData) => {
     setIsSubmitting(true);
 
-    // Trim all values before submission
-    const trimmedData = {
-      firstName: data.firstName.trim(),
-      lastName: data.lastName.trim(),
-      whatsappNumber: data.whatsappNumber.trim(),
-      email: data.email.trim(),
-      designation: data.designation,
-    };
+    try {
+      // Trim all values before submission
+      const trimmedData = {
+        firstName: data.firstName.trim(),
+        lastName: data.lastName.trim(),
+        whatsapp: data.whatsappNumber.trim(),
+        email: data.email.trim(),
+        designation: data.designation,
+      };
 
-    // Simulate submission delay (Firebase integration will go here)
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+      // Create registration in Firestore
+      const docId = await createRegistration(trimmedData);
 
-    // Reset form after submission
-    reset();
-    setIsSubmitting(false);
-    
-    // For now, just close the modal (payment/Firebase logic will be added later)
+      toast({
+        title: "Registration Successful",
+        description: `Your registration ID: ${docId}. Proceed to payment.`,
+      });
+
+      // Reset form after successful submission
+      reset();
+      
+      // Payment integration will be triggered here in the next phase
+    } catch (error) {
+      toast({
+        title: "Registration Failed",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleClose = () => {
