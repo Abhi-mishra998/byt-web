@@ -1,18 +1,36 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { 
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Mail, Phone, MapPin, Send, Sparkles, Loader2, Bot, Database, Cloud, Shield, Users, Briefcase } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  Sparkles,
+  Loader2,
+  Bot,
+  Database,
+  Cloud,
+  Shield,
+  Users,
+  Briefcase,
+} from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 interface ContactModalProps {
@@ -21,11 +39,27 @@ interface ContactModalProps {
 }
 
 const serviceOptions = [
-  { value: "ai-strategy", label: "AI Strategy & Architecture", icon: Briefcase },
+  {
+    value: "ai-strategy",
+    label: "AI Strategy & Architecture",
+    icon: Briefcase,
+  },
   { value: "ai-engineer", label: "AI Engineer Consultation", icon: Bot },
-  { value: "data-platform", label: "Data Platform Engineering", icon: Database },
-  { value: "cloud-infrastructure", label: "Cloud Infrastructure & SRE", icon: Cloud },
-  { value: "security-compliance", label: "Security & Compliance", icon: Shield },
+  {
+    value: "data-platform",
+    label: "Data Platform Engineering",
+    icon: Database,
+  },
+  {
+    value: "cloud-infrastructure",
+    label: "Cloud Infrastructure & SRE",
+    icon: Cloud,
+  },
+  {
+    value: "security-compliance",
+    label: "Security & Compliance",
+    icon: Shield,
+  },
   { value: "training", label: "Training Programs", icon: Users },
   { value: "other", label: "Other / General Inquiry", icon: Sparkles },
 ];
@@ -45,21 +79,31 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate submission
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    
+
     toast({
       title: "Consultation Request Sent!",
-      description: "Our team will contact you within 24 hours to schedule your consultation.",
+      description:
+        "Our team will contact you within 24 hours to schedule your consultation.",
     });
-    
-    setFormData({ name: "", email: "", phone: "", company: "", service: "", message: "" });
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      company: "",
+      service: "",
+      message: "",
+    });
     setIsSubmitting(false);
     onOpenChange(false);
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
@@ -96,15 +140,16 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.1 }}
-                className="glass-card p-4 rounded-xl group hover:border-primary/40 transition-all duration-300"
-              >
+                className="glass-card p-4 rounded-xl group hover:border-primary/40 transition-all duration-300">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <Mail className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Email</p>
-                    <a href="mailto:support@bytehubble.ai" className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+                    <a
+                      href="mailto:support@bytehubble.ai"
+                      className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                       support@bytehubble.ai
                     </a>
                   </div>
@@ -115,15 +160,16 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.2 }}
-                className="glass-card p-4 rounded-xl group hover:border-primary/40 transition-all duration-300"
-              >
+                className="glass-card p-4 rounded-xl group hover:border-primary/40 transition-all duration-300">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <Phone className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Phone</p>
-                    <p className="text-sm font-medium text-foreground">+1 (555) 123-4567</p>
+                    <p className="text-sm font-medium text-foreground">
+                      +1 (555) 123-4567
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -132,25 +178,30 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.3 }}
-                className="glass-card p-4 rounded-xl group hover:border-primary/40 transition-all duration-300"
-              >
+                className="glass-card p-4 rounded-xl group hover:border-primary/40 transition-all duration-300">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
                     <MapPin className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <p className="text-xs text-muted-foreground">Location</p>
-                    <p className="text-sm font-medium text-foreground">San Francisco, CA</p>
+                    <p className="text-sm font-medium text-foreground">
+                      San Francisco, CA
+                    </p>
                   </div>
                 </div>
               </motion.div>
 
               {/* Service Preview */}
               <div className="hidden md:block glass-card p-4 rounded-xl">
-                <p className="text-xs text-muted-foreground mb-3">Our Services</p>
+                <p className="text-xs text-muted-foreground mb-3">
+                  Our Services
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {serviceOptions.slice(0, 4).map((service) => (
-                    <span key={service.value} className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
+                    <span
+                      key={service.value}
+                      className="text-xs px-2 py-1 rounded-full bg-primary/10 text-primary border border-primary/20">
                       {service.label.split(" ")[0]}
                     </span>
                   ))}
@@ -164,11 +215,12 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               onSubmit={handleSubmit}
-              className="md:col-span-3 space-y-4"
-            >
+              className="md:col-span-3 space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-sm font-medium">Full Name *</Label>
+                  <Label htmlFor="name" className="text-sm font-medium">
+                    Full Name *
+                  </Label>
                   <Input
                     id="name"
                     name="name"
@@ -180,7 +232,9 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-sm font-medium">Work Email *</Label>
+                  <Label htmlFor="email" className="text-sm font-medium">
+                    Work Email *
+                  </Label>
                   <Input
                     id="email"
                     name="email"
@@ -196,7 +250,9 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="phone" className="text-sm font-medium">Phone Number</Label>
+                  <Label htmlFor="phone" className="text-sm font-medium">
+                    Phone Number
+                  </Label>
                   <Input
                     id="phone"
                     name="phone"
@@ -208,7 +264,9 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="company" className="text-sm font-medium">Company *</Label>
+                  <Label htmlFor="company" className="text-sm font-medium">
+                    Company *
+                  </Label>
                   <Input
                     id="company"
                     name="company"
@@ -223,18 +281,22 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
 
               {/* Service Selection */}
               <div className="space-y-2">
-                <Label htmlFor="service" className="text-sm font-medium">What would you like to discuss? *</Label>
-                <Select value={formData.service} onValueChange={handleServiceChange} required>
+                <Label htmlFor="service" className="text-sm font-medium">
+                  What would you like to discuss? *
+                </Label>
+                <Select
+                  value={formData.service}
+                  onValueChange={handleServiceChange}
+                  required>
                   <SelectTrigger className="bg-background/50 border-border/50 focus:border-primary/50 transition-colors">
                     <SelectValue placeholder="Select a service or topic" />
                   </SelectTrigger>
                   <SelectContent className="bg-background/95 backdrop-blur-xl border-border">
                     {serviceOptions.map((option) => (
-                      <SelectItem 
-                        key={option.value} 
+                      <SelectItem
+                        key={option.value}
                         value={option.value}
-                        className="cursor-pointer focus:bg-primary/10"
-                      >
+                        className="cursor-pointer focus:bg-primary/10">
                         <div className="flex items-center gap-2">
                           <option.icon className="w-4 h-4 text-primary" />
                           <span>{option.label}</span>
@@ -246,7 +308,9 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="message" className="text-sm font-medium">Tell us about your project *</Label>
+                <Label htmlFor="message" className="text-sm font-medium">
+                  Tell us about your project *
+                </Label>
                 <Textarea
                   id="message"
                   name="message"
@@ -263,8 +327,7 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
                 type="submit"
                 variant="glow"
                 className="w-full"
-                disabled={isSubmitting}
-              >
+                disabled={isSubmitting}>
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -279,7 +342,8 @@ export const ContactModal = ({ open, onOpenChange }: ContactModalProps) => {
               </Button>
 
               <p className="text-xs text-muted-foreground text-center">
-                By submitting, you agree to be contacted by our team. We respect your privacy.
+                By submitting, you agree to be contacted by our team. We respect
+                your privacy.
               </p>
             </motion.form>
           </div>

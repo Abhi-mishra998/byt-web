@@ -1,16 +1,24 @@
 import { motion } from "framer-motion";
 import { Building2 } from "lucide-react";
 
-// Replace these placeholder paths with your actual logo imports
-// Example: import infospokeLogo from "@/assets/partners/infospoke.png";
+import InfoSpokeLogo from "@/assets/logo/InfoSpoke.png";
+import OpenSourceDBLogo from "@/assets/logo/OpenSourceDB.png";
+import LowtouchAiLogo from "@/assets/logo/lowtouch.ai.png";
+import CloudControlLogo from "@/assets/logo/CloudControl.png";
+import ChatBucketLogo from "@/assets/logo/ChatBucket.png";
+import PaycioLogo from "@/assets/logo/Paycio.png";
 
 const partners = [
-  { name: "InfoSpoke", tagline: "Digital Transformation", logo: "" },
-  { name: "OpenSourceDB", tagline: "Database Solutions", logo: "" },
-  { name: "Lowtouch.ai", tagline: "AI Automation", logo: "" },
-  { name: "CloudControl", tagline: "Cloud Management", logo: "" },
-  { name: "ChatBucket", tagline: "AI Communication", logo: "" },
-  { name: "Paycio", tagline: "Crypto Payments", logo: "" },
+  { name: "InfoSpoke", tagline: "Digital Transformation", logo: InfoSpokeLogo },
+  {
+    name: "OpenSourceDB",
+    tagline: "Database Solutions",
+    logo: OpenSourceDBLogo,
+  },
+  { name: "Lowtouch.ai", tagline: "AI Automation", logo: LowtouchAiLogo },
+  { name: "CloudControl", tagline: "Cloud Management", logo: CloudControlLogo },
+  { name: "ChatBucket", tagline: "AI Communication", logo: ChatBucketLogo },
+  { name: "Paycio", tagline: "Crypto Payments", logo: PaycioLogo },
 ];
 
 // Duplicate for seamless loop
@@ -21,21 +29,19 @@ export const Partners = () => {
     <section className="py-16 md:py-20 bg-card relative overflow-hidden">
       {/* Subtle background */}
       <div className="absolute inset-0 bg-grid opacity-5" />
-      
+
       <div className="section-container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-12"
-        >
+          className="text-center mb-12">
           <motion.div
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-4"
-          >
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/30 text-primary text-sm font-medium mb-4">
             <Building2 className="w-4 h-4" />
             Strategic Partnerships
           </motion.div>
@@ -52,7 +58,7 @@ export const Partners = () => {
           {/* Gradient Fade Edges */}
           <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
-          
+
           {/* Scrolling Partners */}
           <div className="overflow-hidden">
             <motion.div
@@ -64,20 +70,18 @@ export const Partners = () => {
                   repeat: Infinity,
                   ease: "linear",
                 },
-              }}
-            >
+              }}>
               {duplicatedPartners.map((partner, index) => (
                 <motion.div
                   key={`${partner.name}-${index}`}
                   whileHover={{ scale: 1.05, y: -4 }}
-                  className="flex-shrink-0 group cursor-pointer"
-                >
-                  <div className="px-8 py-5 rounded-xl border border-border/30 bg-background/50 backdrop-blur-sm hover:border-primary/50 hover:bg-primary/5 transition-all duration-300 min-w-[180px] md:min-w-[200px]">
+                  className="flex-shrink-0 group cursor-pointer">
+                  <div className="px-8 py-5 rounded-xl border border-border/10 bg-blue shadow-sm hover:shadow-md hover:border-primary/60 transition-all duration-300 min-w-[180px] md:min-w-[200px]">
                     <div className="flex flex-col items-center text-center gap-2">
                       {/* Partner Logo - Replace with actual logos */}
                       {partner.logo ? (
-                        <img 
-                          src={partner.logo} 
+                        <img
+                          src={partner.logo}
                           alt={`${partner.name} logo`}
                           className="w-12 h-12 object-contain"
                         />
@@ -111,12 +115,11 @@ export const Partners = () => {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              className="group"
-            >
+              className="group">
               <div className="p-4 rounded-xl border border-border/30 bg-background/50 hover:border-primary/40 hover:bg-primary/5 transition-all duration-300 text-center">
                 {partner.logo ? (
-                  <img 
-                    src={partner.logo} 
+                  <img
+                    src={partner.logo}
                     alt={`${partner.name} logo`}
                     className="w-10 h-10 object-contain mx-auto mb-2"
                   />
